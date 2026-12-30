@@ -4,17 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="yandex-verification" content="0cb227c0e569b0be" />
-    <title>blackzeshi — AppSec &amp; Systems Engineer</title>
+    <title>blackzeshi — AI Security Lead</title>
     <meta
       name="description"
-      content="blackzeshi (zeshi09) — AppSec Engineer, Rust/Go/TypeScript developer, NixOS &amp; Wayland (niri) enthusiast building AI agent sandboxes and Linux desktop tools."
+      content="blackzeshi (zeshi09) — AI Security Lead, Rust enthusiast, NixOS &amp; Wayland (niri) user building local-first Linux desktop and AI agent tools."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://zeshi09.github.io/" />
-    <meta property="og:title" content="blackzeshi — AppSec &amp; Systems Engineer" />
+    <meta property="og:title" content="blackzeshi — AI Security Lead" />
     <meta
       property="og:description"
-      content="AppSec Engineer building AI agent sandboxes, context systems, and Wayland/Linux tools in Rust, Go, and TypeScript."
+      content="AI Security Lead, Rust enthusiast, and NixOS / Wayland (niri) user building local-first Linux desktop and AI agent tools."
     />
     <meta
       property="og:image"
@@ -400,7 +400,7 @@
 
       .project-link {
         display: grid;
-        grid-template-columns: minmax(170px, 0.9fr) minmax(0, 2fr) auto;
+        grid-template-columns: 185px minmax(0, 1fr) auto;
         gap: 12px 24px;
         align-items: baseline;
         padding: 20px 14px;
@@ -437,7 +437,7 @@
         margin: 0;
         font-size: 0.95rem;
         color: var(--text-secondary);
-        max-width: 62ch;
+        max-width: 60ch;
       }
 
       .project-meta {
@@ -606,18 +606,6 @@
         align-items: center;
       }
 
-      .copy-toast {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        color: var(--accent);
-        opacity: 0;
-        transition: opacity 0.2s var(--ease-out);
-      }
-
-      .copy-toast.visible {
-        opacity: 1;
-      }
-
       .site-footer {
         padding: 36px 0 48px;
         color: var(--text-muted);
@@ -727,12 +715,12 @@
           <div>
             <h1 class="hero-title">blackzeshi</h1>
             <p class="hero-role" data-i18n="hero_role">
-              AppSec Engineer · Rust, Go &amp; TypeScript · NixOS / niri
+              AI Security Lead · Rust · NixOS / niri
             </p>
             <p class="hero-bio" data-i18n="hero_bio">
-              I break applications, harden AI agents, and build fast local-first developer and
-              Linux desktop tools. Daily-driving NixOS on Wayland, making hip-hop and art off the
-              clock.
+              Focused on AI security, writing tools in Rust, and building local-first Linux
+              desktop and agent tooling. Daily-driving NixOS on Wayland, into hip-hop, music, and
+              art off the clock.
             </p>
 
             <div class="hero-actions">
@@ -759,14 +747,6 @@
                 </svg>
                 <span>GitHub</span>
               </a>
-
-              <a class="btn" href="mailto:sergey_zhuzhgov@mail.ru">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="m3 7 9 6 9-6" />
-                </svg>
-                <span>Email</span>
-              </a>
             </div>
           </div>
 
@@ -780,7 +760,7 @@
             />
             <figcaption class="portrait-caption">
               <span>zeshi09</span>
-              <span>nixos · niri · appsec</span>
+              <span>ai sec · rust · nixos</span>
             </figcaption>
           </figure>
         </div>
@@ -792,9 +772,8 @@
             <h2 class="section-title" data-i18n="projects_title">Selected Projects</h2>
             <div class="filter-bar" role="group" aria-label="Filter projects">
               <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="filter_all">All</button>
-              <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false" data-i18n="filter_ai">AI &amp; AppSec</button>
+              <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false" data-i18n="filter_ai">AI &amp; Agents</button>
               <button type="button" class="filter-btn" data-filter="linux" aria-pressed="false" data-i18n="filter_linux">Wayland &amp; Linux</button>
-              <button type="button" class="filter-btn" data-filter="go" aria-pressed="false" data-i18n="filter_go">Go &amp; TUI</button>
             </div>
           </div>
 
@@ -817,22 +796,6 @@
             </li>
 
             <li class="project-item" data-cats="ai">
-              <a class="project-link" href="https://github.com/zeshi09/pi-lcm-v2" target="_blank" rel="noopener noreferrer">
-                <div class="project-name-wrap">
-                  <span class="project-name">pi-lcm-v2</span>
-                </div>
-                <p class="project-desc" data-i18n="proj_pilcm">
-                  Lossless Context Management v2 for Pi Coding Agent — hierarchical DAG compaction backed by node:sqlite + FTS5 with zero native npm dependencies.
-                </p>
-                <div class="project-meta">
-                  <span class="tag">TypeScript</span>
-                  <span class="tag">SQLite FTS5</span>
-                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item" data-cats="ai">
               <a class="project-link" href="https://github.com/zeshi09/pi-monty-sandbox" target="_blank" rel="noopener noreferrer">
                 <div class="project-name-wrap">
                   <span class="project-name">pi-monty-sandbox</span>
@@ -841,9 +804,25 @@
                   Crash-isolated Python 3.15 execution sandbox extension for Pi Coding Agent powered by Pydantic Monty (a memory-safe Rust Python VM).
                 </p>
                 <div class="project-meta">
-                  <span class="tag">TypeScript</span>
+                  <span class="tag">Pi Agent</span>
                   <span class="tag">Rust VM</span>
                   <span class="tag">Sandbox</span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </div>
+              </a>
+            </li>
+
+            <li class="project-item" data-cats="ai">
+              <a class="project-link" href="https://github.com/zeshi09/pi-lcm-v2" target="_blank" rel="noopener noreferrer">
+                <div class="project-name-wrap">
+                  <span class="project-name">pi-lcm-v2</span>
+                </div>
+                <p class="project-desc" data-i18n="proj_pilcm">
+                  Lossless Context Management v2 for Pi Coding Agent — hierarchical DAG compaction backed by node:sqlite + FTS5 with zero native runtime dependencies.
+                </p>
+                <div class="project-meta">
+                  <span class="tag">Pi Agent</span>
+                  <span class="tag">SQLite FTS5</span>
                   <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
                 </div>
               </a>
@@ -858,14 +837,14 @@
                   Hands-on lab for the talk "Hacking &amp; Hardening an AI Agent in 60 Minutes" — indirect prompt injection and deterministic code-level defenses.
                 </p>
                 <div class="project-meta">
+                  <span class="tag">AI Security</span>
                   <span class="tag">Python</span>
-                  <span class="tag">AppSec</span>
                   <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
                 </div>
               </a>
             </li>
 
-            <li class="project-item" data-cats="go linux">
+            <li class="project-item" data-cats="linux">
               <a class="project-link" href="https://github.com/zeshi09/gofi_se" target="_blank" rel="noopener noreferrer">
                 <div class="project-name-wrap">
                   <span class="project-name">gofi_se</span>
@@ -882,7 +861,7 @@
               </a>
             </li>
 
-            <li class="project-item" data-cats="go linux">
+            <li class="project-item" data-cats="linux">
               <a class="project-link" href="https://github.com/zeshi09/zeshifyd" target="_blank" rel="noopener noreferrer">
                 <div class="project-name-wrap">
                   <span class="project-name">zeshifyd</span>
@@ -898,39 +877,6 @@
                 </div>
               </a>
             </li>
-
-            <li class="project-item" data-cats="go ai">
-              <a class="project-link" href="https://github.com/zeshi09/ipenrich" target="_blank" rel="noopener noreferrer">
-                <div class="project-name-wrap">
-                  <span class="project-name">ipenrich</span>
-                </div>
-                <p class="project-desc" data-i18n="proj_ipenrich">
-                  Terminal TUI dashboard in Go that parses server logs and enriches IP addresses via GeoIP, AbuseIPDB, and VirusTotal.
-                </p>
-                <div class="project-meta">
-                  <span class="tag">Go</span>
-                  <span class="tag">TUI</span>
-                  <span class="tag">AppSec</span>
-                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
-                </div>
-              </a>
-            </li>
-
-            <li class="project-item" data-cats="linux">
-              <a class="project-link" href="https://github.com/zeshi09/NixOS" target="_blank" rel="noopener noreferrer">
-                <div class="project-name-wrap">
-                  <span class="project-name">NixOS</span>
-                </div>
-                <p class="project-desc" data-i18n="proj_nixos">
-                  Declarative NixOS workstation configuration, flakes, and Wayland desktop setup.
-                </p>
-                <div class="project-meta">
-                  <span class="tag">Nix</span>
-                  <span class="tag">Linux</span>
-                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
-                </div>
-              </a>
-            </li>
           </ul>
         </div>
       </section>
@@ -938,24 +884,24 @@
       <section class="block" id="focus">
         <div class="container two-col">
           <div>
-            <h2 class="col-heading" data-i18n="focus_title">Focus &amp; Stack</h2>
+            <h2 class="col-heading" data-i18n="focus_title">Focus &amp; Interests</h2>
             <ul class="focus-list">
               <li>
-                <span class="focus-label">appsec &amp; ai security</span>
+                <span class="focus-label">ai security</span>
                 <span class="focus-text" data-i18n="focus_sec">
-                  Application security, AI agent threat modeling, sandboxing, indirect prompt injection defenses, and Frida instrumentation.
+                  AI security leadership, agent sandboxing, and practical defenses for LLM-powered systems.
                 </span>
               </li>
               <li>
-                <span class="focus-label">systems &amp; tooling</span>
+                <span class="focus-label">rust &amp; tooling</span>
                 <span class="focus-text" data-i18n="focus_sys">
-                  Rust, Go, TypeScript, and Python — CLI/TUI utilities, D-Bus services, and local-first developer extensions.
+                  Writing fast, reliable tools in Rust — desktop daemons, CLI utilities, and local-first agent workflows.
                 </span>
               </li>
               <li>
                 <span class="focus-label">environment</span>
                 <span class="focus-text" data-i18n="focus_env">
-                  NixOS with flakes, Wayland (niri), terminal-first workflows, and reproducible setups.
+                  NixOS, Wayland (niri), terminal-first workflows, and reproducible setups.
                 </span>
               </li>
             </ul>
@@ -964,8 +910,8 @@
           <div>
             <h2 class="col-heading" data-i18n="off_title">Off the keyboard</h2>
             <p class="focus-text" style="margin: 0" data-i18n="off_copy">
-              Into hip-hop, making music, and visual art. Open to interesting engineering and
-              security conversations — no shady stuff.
+              Into hip-hop, making music, and visual art. Open to interesting AI security and
+              engineering conversations — no shady stuff.
             </p>
 
             <div class="terminal-box">
@@ -973,7 +919,7 @@
                 <span>zeshi@nixos:~</span>
                 <div class="terminal-cmds" role="group" aria-label="Terminal commands">
                   <button type="button" class="term-chip" data-cmd="whoami" aria-pressed="true">whoami</button>
-                  <button type="button" class="term-chip" data-cmd="stack" aria-pressed="false">stack</button>
+                  <button type="button" class="term-chip" data-cmd="stack" aria-pressed="false">focus</button>
                   <button type="button" class="term-chip" data-cmd="vibe" aria-pressed="false">vibe</button>
                 </div>
               </div>
@@ -988,7 +934,7 @@
           <div>
             <h2 class="section-title" data-i18n="contact_title">Get in touch</h2>
             <p class="contact-copy" data-i18n="contact_copy">
-              Best way to reach me is Telegram. Open to AppSec discussions, open-source
+              Best way to reach me is Telegram. Open to AI security discussions, open-source
               collaborations, and interesting engineering challenges.
             </p>
           </div>
@@ -1000,12 +946,16 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              @blackzeshi
+              Telegram @blackzeshi
             </a>
-            <button type="button" class="btn" id="copyEmailBtn" data-i18n="copy_email">
-              Copy email
-            </button>
-            <span class="copy-toast" id="copyToast" role="status" aria-live="polite"></span>
+            <a
+              class="btn"
+              href="https://github.com/zeshi09"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
           </div>
         </div>
       </section>
@@ -1027,45 +977,38 @@
           nav_projects: "Projects",
           nav_focus: "Focus",
           nav_contact: "Contact",
-          hero_role: "AppSec Engineer · Rust, Go & TypeScript · NixOS / niri",
+          hero_role: "AI Security Lead · Rust · NixOS / niri",
           hero_bio:
-            "I break applications, harden AI agents, and build fast local-first developer and Linux desktop tools. Daily-driving NixOS on Wayland, making hip-hop and art off the clock.",
+            "Focused on AI security, writing tools in Rust, and building local-first Linux desktop and agent tooling. Daily-driving NixOS on Wayland, into hip-hop, music, and art off the clock.",
           projects_title: "Selected Projects",
           filter_all: "All",
-          filter_ai: "AI & AppSec",
+          filter_ai: "AI & Agents",
           filter_linux: "Wayland & Linux",
-          filter_go: "Go & TUI",
           proj_zeshicast:
             "Raycast-like launcher and Wayland service daemon for niri — built-in notification daemon, MPRIS media, text+image clipboard history, and extensions (kube, docker, gh).",
-          proj_pilcm:
-            "Lossless Context Management v2 for Pi Coding Agent — hierarchical DAG compaction backed by node:sqlite + FTS5 with zero native npm dependencies.",
           proj_monty:
             "Crash-isolated Python 3.15 execution sandbox extension for Pi Coding Agent powered by Pydantic Monty (a memory-safe Rust Python VM).",
+          proj_pilcm:
+            "Lossless Context Management v2 for Pi Coding Agent — hierarchical DAG compaction backed by node:sqlite + FTS5 with zero native runtime dependencies.",
           proj_aisec:
             'Hands-on lab for the talk "Hacking & Hardening an AI Agent in 60 Minutes" — indirect prompt injection and deterministic code-level defenses.',
           proj_gofi:
             "Minimalist terminal TUI launcher written in Go, inspired by Clipse and packaged with Nix flakes.",
           proj_zeshifyd:
             "Lightweight Wayland-native notification daemon in Go over D-Bus with JSON output and zeshifyctl CLI for Waybar.",
-          proj_ipenrich:
-            "Terminal TUI dashboard in Go that parses server logs and enriches IP addresses via GeoIP, AbuseIPDB, and VirusTotal.",
-          proj_nixos:
-            "Declarative NixOS workstation configuration, flakes, and Wayland desktop setup.",
-          focus_title: "Focus & Stack",
+          focus_title: "Focus & Interests",
           focus_sec:
-            "Application security, AI agent threat modeling, sandboxing, indirect prompt injection defenses, and Frida instrumentation.",
+            "AI security leadership, agent sandboxing, and practical defenses for LLM-powered systems.",
           focus_sys:
-            "Rust, Go, TypeScript, and Python — CLI/TUI utilities, D-Bus services, and local-first developer extensions.",
+            "Writing fast, reliable tools in Rust — desktop daemons, CLI utilities, and local-first agent workflows.",
           focus_env:
-            "NixOS with flakes, Wayland (niri), terminal-first workflows, and reproducible setups.",
+            "NixOS, Wayland (niri), terminal-first workflows, and reproducible setups.",
           off_title: "Off the keyboard",
           off_copy:
-            "Into hip-hop, making music, and visual art. Open to interesting engineering and security conversations — no shady stuff.",
+            "Into hip-hop, making music, and visual art. Open to interesting AI security and engineering conversations — no shady stuff.",
           contact_title: "Get in touch",
           contact_copy:
-            "Best way to reach me is Telegram. Open to AppSec discussions, open-source collaborations, and interesting engineering challenges.",
-          copy_email: "Copy email",
-          copied: "Copied: sergey_zhuzhgov@mail.ru",
+            "Best way to reach me is Telegram. Open to AI security discussions, open-source collaborations, and interesting engineering challenges.",
           footer_note:
             "All this information security stuff is great, of course. Above all — take care of yourself and your close ones.",
         },
@@ -1073,45 +1016,38 @@
           nav_projects: "Проекты",
           nav_focus: "Фокус",
           nav_contact: "Контакты",
-          hero_role: "AppSec-инженер · Rust, Go и TypeScript · NixOS / niri",
+          hero_role: "AI Security Lead · Rust · NixOS / niri",
           hero_bio:
-            "Ломаю и защищаю приложения, строю безопасные песочницы для ИИ-агентов и пишу быстрые local-first инструменты для Linux и разработчиков. Живу на NixOS с Wayland, в свободное время делаю музыку и люблю хип-хоп и искусство.",
+            "Занимаюсь AI Security, пишу инструменты на Rust и собираю local-first утилиты для Linux и ИИ-агентов. Живу на NixOS с Wayland, в свободное время делаю музыку, люблю хип-хоп и искусство.",
           projects_title: "Избранные проекты",
           filter_all: "Все",
-          filter_ai: "AI и AppSec",
+          filter_ai: "AI и агенты",
           filter_linux: "Wayland и Linux",
-          filter_go: "Go и TUI",
           proj_zeshicast:
             "Raycast-подобный лаунчер и системный демон для Wayland (niri) на Rust + GTK4 — уведомления, MPRIS, буфер обмена (текст + картинки) и расширения (kube, docker, gh).",
-          proj_pilcm:
-            "Lossless Context Management v2 для Pi Coding Agent — иерархическая DAG-компактификация контекста на node:sqlite + FTS5 без нативных npm-зависимостей.",
           proj_monty:
             "Изолированная Python 3.15 песочница для Pi Coding Agent на базе Pydantic Monty (безопасной Rust VM для Python).",
+          proj_pilcm:
+            "Lossless Context Management v2 для Pi Coding Agent — иерархическая DAG-компактификация контекста на node:sqlite + FTS5 без нативных зависимостей.",
           proj_aisec:
             "Демо-стенд к лекции «Взлом и починка ИИ-агента за 60 минут» — Indirect Prompt Injection и детерминированная защита на уровне кода.",
           proj_gofi:
             "Минималистичный TUI-лаунчер на Go в духе Clipse с установкой через Nix flake.",
           proj_zeshifyd:
             "Лёгкий нативный Wayland-демон уведомлений на Go поверх D-Bus с выводом в JSON и CLI zeshifyctl для Waybar.",
-          proj_ipenrich:
-            "Терминальный TUI-дашборд на Go для парсинга логов и обогащения IP через GeoIP, AbuseIPDB и VirusTotal.",
-          proj_nixos:
-            "Декларативная конфигурация рабочей станции на NixOS, flakes и окружение Wayland.",
-          focus_title: "Фокус и стек",
+          focus_title: "Фокус и интересы",
           focus_sec:
-            "Application Security, безопасность ИИ-агентов, песочницы, защита от indirect prompt injection, автоматизация и Frida.",
+            "AI Security, безопасность и песочницы для ИИ-агентов, практическая защита LLM-систем.",
           focus_sys:
-            "Rust, Go, TypeScript и Python — CLI/TUI-утилиты, D-Bus сервисы и local-first расширения для агентов.",
+            "Быстрые и надёжные инструменты на Rust — системные демоны, CLI-утилиты и local-first туллинг.",
           focus_env:
-            "NixOS на flakes, Wayland (niri), terminal-first воркфлоу и воспроизводимые конфиги.",
+            "NixOS, Wayland (niri), terminal-first воркфлоу и воспроизводимые конфиги.",
           off_title: "Вне кода",
           off_copy:
-            "Люблю хип-хоп, музыку и искусство. Открыт к интересным инженерным и AppSec-диалогам — с мутными типами не контачу.",
+            "Люблю хип-хоп, музыку и искусство. Открыт к интересным инженерным и AI Security диалогам — с мутными типами не контачу.",
           contact_title: "Связаться",
           contact_copy:
-            "Быстрее всего отвечаю в Telegram. Открыт к обсуждению AppSec, опенсорс-коллаборациям и интересным инженерным задачам.",
-          copy_email: "Скопировать email",
-          copied: "Скопировано: sergey_zhuzhgov@mail.ru",
+            "Быстрее всего отвечаю в Telegram. Открыт к обсуждению AI Security, опенсорс-коллаборациям и интересным инженерным задачам.",
           footer_note:
             "Все эти информационные безопасности — это конечно хорошо. Но главное — берегите себя и своих близких.",
         },
@@ -1119,12 +1055,12 @@
 
       const TERMINAL = {
         whoami: {
-          en: "$ whoami\nblackzeshi (zeshi09)\nrole:    AppSec Engineer & Systems Builder\nos:      NixOS (Wayland / niri)\nstatus:  breaking things & shipping tools",
-          ru: "$ whoami\nblackzeshi (zeshi09)\nrole:    AppSec-инженер и разработчик инструментов\nos:      NixOS (Wayland / niri)\nstatus:  ломаю небезопасное, собираю полезное",
+          en: "$ whoami\nblackzeshi (zeshi09)\nrole:    AI Security Lead\nlang:    Rust\nos:      NixOS (Wayland / niri)",
+          ru: "$ whoami\nblackzeshi (zeshi09)\nrole:    AI Security Lead\nязык:    Rust\nos:      NixOS (Wayland / niri)",
         },
         stack: {
-          en: "$ cat ~/.stack\nlangs:   Rust · Go · TypeScript · Python · Nix\nappsec:  AI agent sandboxing · Frida · web/API\ndesktop: GTK4 · D-Bus · Wayland · TUI",
-          ru: "$ cat ~/.stack\nязыки:   Rust · Go · TypeScript · Python · Nix\nappsec:  песочницы для ИИ-агентов · Frida · web/API\ndesktop: GTK4 · D-Bus · Wayland · TUI",
+          en: "$ cat ~/.focus\nsecurity: AI Security · agent sandboxing\nbuilding: Rust · Wayland · GTK4 · D-Bus\ndaily:    NixOS · niri · terminal-first",
+          ru: "$ cat ~/.focus\nфокус:    AI Security · песочницы для агентов\nпишу на:  Rust · Wayland · GTK4 · D-Bus\nсреда:    NixOS · niri · terminal-first",
         },
         vibe: {
           en: '$ fortune --cat\n /\\__/\\\n(=^.^=)  good vibes for u\n(")(")_/  hip-hop · music · art',
@@ -1190,22 +1126,6 @@
           });
           renderTerminal();
         });
-      });
-
-      const copyBtn = document.getElementById("copyEmailBtn");
-      const copyToast = document.getElementById("copyToast");
-      let toastTimer = null;
-
-      copyBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText("sergey_zhuzhgov@mail.ru");
-          copyToast.textContent = I18N[currentLang].copied;
-          copyToast.classList.add("visible");
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => copyToast.classList.remove("visible"), 2500);
-        } catch {
-          window.location.href = "mailto:sergey_zhuzhgov@mail.ru";
-        }
       });
 
       applyLang(currentLang);
