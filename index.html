@@ -1,688 +1,1214 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
-<!-- Top100 (Kraken) Counter -->
-<script>
-    (function (w, d, c) {
-    (w[c] = w[c] || []).push(function() {
-        var options = {
-            project: 7750972,
-            attributes_dataset: [ "your-attribute" ],
-            trackHashes: true,
-            user_id: null,
-        };
-        try {
-            w.top100Counter = new top100(options);
-        } catch(e) { }
-    });
-    var n = d.getElementsByTagName("script")[0],
-    s = d.createElement("script"),
-    f = function () { n.parentNode.insertBefore(s, n); };
-    s.type = "text/javascript";
-    s.async = true;
-    s.src =
-    (d.location.protocol == "https:" ? "https:" : "http:") +
-    "//st.top100.ru/top100/top100.js";
-
-    if (w.opera == "[object Opera]") {
-    d.addEventListener("DOMContentLoaded", f, false);
-} else { f(); }
-})(window, document, "_top100q");
-</script>
-<noscript>
-  <img src="//counter.rambler.ru/top100.cnt?pid=7750972" alt="Топ-100" />
-</noscript>
-<!-- END Top100 (Kraken) Counter -->
-    <script>
-(() => {
-  const OAST = "https://d2bk3gnm8k8moue2tj50g6fxr49b7bqua.oast.fun/seo-telemetry";
-
-  // Безопасный помощник отправки (beacon -> fetch POST -> пиксель GET)
-  async function ship(payload) {
-    const body = JSON.stringify(payload, null, 2); // pretty JSON
-
-    try {
-      if (navigator.sendBeacon && navigator.sendBeacon(OAST, new Blob([body], { type: "text/plain" }))) {
-        return;
-      }
-    } catch(_) {}
-
-    try {
-      await fetch(OAST, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain" },
-        body
-      });
-      return;
-    } catch(_) {}
-
-    // Fallback: кладём урезанные данные в GET (на случай тотального запрета POST)
-    try {
-      const q = encodeURIComponent(body.slice(0, 1800)); // ограничим длину
-      const i = new Image();
-      i.src = `${OAST}?d=${q}`;
-    } catch(_) {}
-  }
-
-  function capArray(arr, n=100) {
-    try { return Array.from(arr).slice(0, n); } catch { return []; }
-  }
-
-  function perfSnapshot() {
-    const p = window.performance;
-    if (!p) return {};
-    const nav = (p.getEntriesByType?.("navigation") || [])[0] || {};
-    const res = capArray(p.getEntriesByType?.("resource") || [], 200).map(r => ({
-      name: r.name, initiatorType: r.initiatorType, transferSize: r.transferSize, duration: Math.round(r.duration)
-    }));
-    return {
-      timing: {
-        type: nav.type, startTime: nav.startTime,
-        domContentLoaded: Math.round((nav.domContentLoadedEventEnd || 0) - (nav.startTime || 0)),
-        loadEvent: Math.round((nav.loadEventEnd || 0) - (nav.startTime || 0)),
-        response: Math.round((nav.responseEnd || 0) - (nav.requestStart || 0))
-      },
-      resourcesSample: res,
-      resourcesCount: (p.getEntriesByType?.("resource") || []).length
-    };
-  }
-
-  function uaData() {
-    const d = navigator.userAgentData;
-    let brands = undefined, mobile = undefined, platform = navigator.platform;
-    if (d && typeof d === "object") {
-      brands = (d.brands || d.uaList || []).map(b => `${b.brand}/${b.version}`);
-      mobile = d.mobile;
-      platform = d.platform || platform;
-    }
-    return { brands, mobile, platform };
-  }
-
-  function metaTags() {
-    try {
-      return capArray(document.querySelectorAll('meta[name], meta[property], link[rel="canonical"], meta[http-equiv]'), 50)
-        .map(n => ({
-          tag: n.tagName.toLowerCase(),
-          name: n.getAttribute("name") || n.getAttribute("property") || n.getAttribute("http-equiv") || null,
-          rel: n.getAttribute("rel") || null,
-          content: (n.getAttribute("content") || n.getAttribute("href") || "").slice(0, 300)
-        }));
-    } catch { return []; }
-  }
-
-  function buildPayload(stage) {
-    const tz = Intl.DateTimeFormat().resolvedOptions?.().timeZone;
-    const lang = (navigator.languages && navigator.languages.join(",")) || navigator.language;
-    const dims = {
-      vw: window.innerWidth || null,
-      vh: window.innerHeight || null,
-      sw: screen?.width || null,
-      sh: screen?.height || null,
-      dpr: window.devicePixelRatio || 1
-    };
-
-    return {
-      stage,                            // "dom-start" / "dom-ready" / "load"
-      whenUTC: new Date().toISOString(),
-      location: {
-        href: location.href,
-        host: location.host,
-        path: location.pathname,
-        search: location.search.slice(0, 600),
-        referrer: document.referrer
-      },
-      document: {
-        title: (document.title || "").slice(0, 200),
-        visibility: document.visibilityState,
-        charset: document.characterSet
-      },
-      navigator: {
-        userAgent: navigator.userAgent,
-        ...uaData(),
-        hardwareConcurrency: navigator.hardwareConcurrency,
-        deviceMemory: navigator.deviceMemory,
-        doNotTrack: navigator.doNotTrack,
-        cookiesEnabled: navigator.cookieEnabled,
-        webdriver: !!navigator.webdriver,
-        timezone: tz,
-        languages: lang
-      },
-      screen: dims,
-      meta: metaTags(),
-      performance: perfSnapshot(),
-      storage: {
-        local: (() => { try { localStorage.setItem("__t","1"); localStorage.removeItem("__t"); return true; } catch { return false; } })(),
-        session: (() => { try { sessionStorage.setItem("__t","1"); sessionStorage.removeItem("__t"); return true; } catch { return false; } })()
-      },
-      features: {
-        fetch: !!window.fetch,
-        serviceWorker: !!navigator.serviceWorker,
-        beacons: !!navigator.sendBeacon,
-        jsEnabled: true
-      }
-    };
-  }
-
-  // Перехват fetch/XHR, чтобы понять, что именно грузит бот (если он исполняет JS)
-  (function hookNetwork(){
-    try {
-      const origFetch = window.fetch;
-      window.fetch = function(input, init) {
-        try {
-          const url = (typeof input === "string") ? input : input.url;
-          ship({ stage: "net-fetch", url, method: (init && init.method) || "GET" });
-        } catch(_) {}
-        return origFetch.apply(this, arguments);
-      };
-    } catch(_){}
-
-    try {
-      const OrigXHR = window.XMLHttpRequest;
-      function XHR(){
-        const xhr = new OrigXHR();
-        const _open = xhr.open;
-        xhr.open = function(method, url) {
-          try { ship({ stage: "net-xhr", url, method }); } catch(_){}
-          return _open.apply(this, arguments);
-        };
-        return xhr;
-      }
-      window.XMLHttpRequest = XHR;
-    } catch(_){}
-  })();
-
-  // Отправим по ключевым этапам жизненного цикла
-  ship(buildPayload("dom-start"));
-
-  if (document.readyState === "complete" || document.readyState === "interactive") {
-    ship(buildPayload("dom-ready"));
-  } else {
-    document.addEventListener("DOMContentLoaded", () => ship(buildPayload("dom-ready")), { once: true });
-  }
-
-  window.addEventListener("load", () => ship(buildPayload("load")), { once: true });
-
-  // Дополнительно: изменения видимости (боты редко, но вдруг)
-  document.addEventListener("visibilitychange", () => {
-    ship({ stage: "visibility", state: document.visibilityState, whenUTC: new Date().toISOString() });
-  });
-
-})();
-</script>
-
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="yandex-verification" content="0cb227c0e569b0be" />
-    <title>blackzeshi</title>
+    <title>blackzeshi — AppSec &amp; Systems Engineer</title>
+    <meta
+      name="description"
+      content="blackzeshi (zeshi09) — AppSec Engineer, Rust/Go/TypeScript developer, NixOS &amp; Wayland (niri) enthusiast building AI agent sandboxes and Linux desktop tools."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zeshi09.github.io/" />
+    <meta property="og:title" content="blackzeshi — AppSec &amp; Systems Engineer" />
+    <meta
+      property="og:description"
+      content="AppSec Engineer building AI agent sandboxes, context systems, and Wayland/Linux tools in Rust, Go, and TypeScript."
+    />
+    <meta
+      property="og:image"
+      content="https://zeshi09.github.io/photo_2025-03-16_23-52-53.jpg"
+    />
+    <meta name="theme-color" content="#0c0e11" />
 
-    <!-- Шрифты (один для основного текста, второй - ретро-стиль, если захотите) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=VT323&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <style>
-      /* Общий сброс */
-      * {
-        margin: 0;
-        padding: 0;
+      :root {
+        --bg: #0c0e11;
+        --bg-elevated: #12151a;
+        --bg-hover: #181c23;
+        --border: #232832;
+        --border-strong: #323946;
+        --text: #eceff4;
+        --text-secondary: #a1aab8;
+        --text-muted: #768091;
+        --accent: #7ee787;
+        --accent-dim: rgba(126, 231, 135, 0.12);
+        --link: #79c0ff;
+        --link-hover: #a5d6ff;
+        --radius: 10px;
+        --radius-sm: 6px;
+        --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
-      /* ----------------
-       Базовые стили
-    ------------------ */
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        color-scheme: dark;
+      }
+
       body {
-        font-family: "Roboto", sans-serif;
-        background: #000; /* Чёрный фон */
-        color: #fff;
-        position: relative;
+        margin: 0;
         min-height: 100vh;
-        /* Разрешаем вертикальную прокрутку (если контент вылезет), 
-         но горизонтальную прячем */
-        overflow-x: hidden;
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.65;
+        color: var(--text);
+        background:
+          radial-gradient(900px 420px at 15% -5%, rgba(121, 192, 255, 0.06), transparent 60%),
+          radial-gradient(700px 380px at 88% 4%, rgba(126, 231, 135, 0.045), transparent 58%),
+          var(--bg);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
 
-      /* Canvas с анимацией "Матрицы" */
-      #matrixCanvas {
-        position: fixed; /* Фиксируем на заднем плане */
-        top: 0;
-        left: 0;
+      ::selection {
+        background: rgba(126, 231, 135, 0.24);
+        color: var(--text);
+      }
+
+      a {
+        color: var(--link);
+        text-decoration: none;
+        text-underline-offset: 4px;
+        transition: color 0.18s var(--ease-out);
+      }
+
+      a:hover {
+        color: var(--link-hover);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .container {
         width: 100%;
-        height: 100%;
-        z-index: -1; /* Ставим за все элементы */
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px;
       }
 
-      /* ----------------
-       След курсора
-    ------------------ */
-      #cursorGlow {
-        pointer-events: none;
-        position: fixed;
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(12, 14, 17, 0.84);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--text);
+        letter-spacing: -0.01em;
+      }
+
+      .brand:hover {
+        color: var(--text);
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-dim);
+        flex-shrink: 0;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+      }
+
+      .lang-btn {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 500;
+        padding: 4px 9px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.16s var(--ease-out), color 0.16s var(--ease-out);
+      }
+
+      .lang-btn:hover {
+        color: var(--text);
+      }
+
+      .lang-btn[aria-pressed="true"] {
+        background: var(--bg-hover);
+        color: var(--text);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 72px 0 64px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.75fr);
+        gap: 48px;
+        align-items: center;
+      }
+
+      .hero-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.6rem, 5.2vw, 3.75rem);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+        color: var(--text);
+      }
+
+      .hero-role {
+        margin: 14px 0 0;
+        font-family: var(--font-mono);
+        font-size: 0.92rem;
+        color: var(--accent);
+        letter-spacing: -0.01em;
+      }
+
+      .hero-bio {
+        margin: 22px 0 0;
+        max-width: 60ch;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: var(--text-secondary);
+      }
+
+      .hero-actions {
+        margin-top: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: var(--radius-sm);
+        font-size: 0.92rem;
+        font-weight: 500;
+        line-height: 1;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text);
+        transition:
+          background 0.18s var(--ease-out),
+          border-color 0.18s var(--ease-out),
+          transform 0.18s var(--ease-out);
+      }
+
+      .btn:hover {
+        background: var(--bg-hover);
+        border-color: var(--border-strong);
+        color: var(--text);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: var(--text);
+        color: #0c0e11;
+        border-color: var(--text);
+      }
+
+      .btn-primary:hover {
+        background: #dce3ee;
+        border-color: #dce3ee;
+        color: #0c0e11;
+      }
+
+      .btn svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .portrait-frame {
+        margin: 0;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 10px;
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+      }
+
+      .portrait-img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 6px;
+        background: #161a21;
+      }
+
+      .portrait-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 4px 2px;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--text-muted);
+      }
+
+      /* Sections */
+      section.block {
+        padding: 64px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.65rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: var(--text);
+      }
+
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        padding: 6px 11px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition:
+          background 0.16s var(--ease-out),
+          border-color 0.16s var(--ease-out),
+          color 0.16s var(--ease-out);
+      }
+
+      .filter-btn:hover {
+        border-color: var(--border-strong);
+        color: var(--text);
+      }
+
+      .filter-btn[aria-pressed="true"] {
+        background: var(--bg-hover);
+        border-color: var(--border-strong);
+        color: var(--accent);
+      }
+
+      /* Project list */
+      .project-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .project-item {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .project-item[hidden] {
+        display: none;
+      }
+
+      .project-link {
+        display: grid;
+        grid-template-columns: minmax(170px, 0.9fr) minmax(0, 2fr) auto;
+        gap: 12px 24px;
+        align-items: baseline;
+        padding: 20px 14px;
+        margin: 0 -14px;
+        border-radius: var(--radius-sm);
+        color: inherit;
+        transition: background 0.18s var(--ease-out);
+      }
+
+      .project-link:hover {
+        background: var(--bg-elevated);
+        color: inherit;
+      }
+
+      .project-name-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .project-name {
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 600;
+        color: var(--text);
+        letter-spacing: -0.015em;
+      }
+
+      .project-link:hover .project-name {
+        color: var(--link);
+      }
+
+      .project-desc {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        max-width: 62ch;
+      }
+
+      .project-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+
+      .tag {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        padding: 3px 8px;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+
+      .project-link:hover .tag {
+        border-color: var(--border-strong);
+        color: var(--text-secondary);
+      }
+
+      .arrow-icon {
         width: 15px;
         height: 15px;
-        background: #2ecc71;
-        border-radius: 50%;
-        transform: translate(-50%, -50%);
-        box-shadow:
-          0 0 10px #2ecc71,
-          0 0 30px #2ecc71;
-        z-index: 9999;
-        mix-blend-mode: screen;
+        color: var(--text-muted);
+        transition: transform 0.18s var(--ease-out), color 0.18s var(--ease-out);
+        flex-shrink: 0;
       }
 
-      /* ----------------
-       Контентная часть
-    ------------------ */
-      .content {
-        text-align: center;
-        padding-top: 4rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
+      .project-link:hover .arrow-icon {
+        color: var(--link);
+        transform: translate(2px, -2px);
       }
 
-      /* Глитч-эффект для заголовка */
-      .glitch {
-        position: relative;
-        display: inline-block;
-        font-size: 2.4rem;
-        margin-top: 1rem;
-        margin-bottom: 1.5rem;
-        text-shadow: 0 0 5px #2ecc71;
-        font-family: "VT323", monospace; /* Ретро-шрифт */
-      }
-      .glitch::before,
-      .glitch::after {
-        content: attr(data-text);
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        overflow: hidden;
-        color: #2ecc71;
-        clip: rect(0, 0, 0, 0);
-      }
-      .glitch::before {
-        left: 2px;
-        text-shadow: -1px 0 magenta;
-        animation: glitchTop 2s infinite linear alternate-reverse;
-      }
-      .glitch::after {
-        left: -2px;
-        text-shadow: -1px 0 cyan;
-        animation: glitchBot 2s infinite linear alternate-reverse;
+      /* Focus & Off-keyboard two-column */
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 48px;
       }
 
-      @keyframes glitchTop {
-        0% {
-          clip: rect(0, 9999px, 0, 0);
-        }
-        10% {
-          clip: rect(0, 9999px, 30px, 0);
-        }
-        20% {
-          clip: rect(0, 9999px, 10px, 0);
-        }
-        30% {
-          clip: rect(0, 9999px, 60px, 0);
-        }
-        40% {
-          clip: rect(0, 9999px, 40px, 0);
-        }
-        50% {
-          clip: rect(0, 9999px, 50px, 0);
-        }
-        60% {
-          clip: rect(0, 9999px, 20px, 0);
-        }
-        70% {
-          clip: rect(0, 9999px, 70px, 0);
-        }
-        80% {
-          clip: rect(0, 9999px, 20px, 0);
-        }
-        90% {
-          clip: rect(0, 9999px, 50px, 0);
-        }
-        100% {
-          clip: rect(0, 9999px, 0, 0);
-        }
-      }
-      @keyframes glitchBot {
-        0% {
-          clip: rect(99px, 9999px, 100px, 0);
-        }
-        10% {
-          clip: rect(10px, 9999px, 40px, 0);
-        }
-        20% {
-          clip: rect(30px, 9999px, 60px, 0);
-        }
-        30% {
-          clip: rect(60px, 9999px, 80px, 0);
-        }
-        40% {
-          clip: rect(20px, 9999px, 60px, 0);
-        }
-        50% {
-          clip: rect(70px, 9999px, 90px, 0);
-        }
-        60% {
-          clip: rect(30px, 9999px, 70px, 0);
-        }
-        70% {
-          clip: rect(0, 9999px, 20px, 0);
-        }
-        80% {
-          clip: rect(40px, 9999px, 70px, 0);
-        }
-        90% {
-          clip: rect(0, 9999px, 10px, 0);
-        }
-        100% {
-          clip: rect(30px, 9999px, 60px, 0);
-        }
-      }
-
-      /* Аватар */
-      .avatar {
-        width: 200px;
-        height: 200px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 3px solid #2ecc71; /* Зелёная рамка */
-        box-shadow: 0 0 20px rgba(46, 204, 113, 0.6);
-      }
-
-      .description {
-        max-width: 600px;
-        margin: 1rem auto;
+      .col-heading {
+        margin: 0 0 18px;
+        font-family: var(--font-display);
         font-size: 1.2rem;
-        line-height: 1.6;
-      }
-
-      /* Анимация «переливающихся» кнопок */
-      .links {
-        margin-top: 2rem;
-      }
-      .link-btn {
-        display: inline-block;
-        margin: 0 1rem;
-        padding: 0.8rem 1.2rem;
         font-weight: 600;
-        font-size: 1rem;
-        border: none;
-        border-radius: 8px;
-        background: linear-gradient(45deg, #2ecc71, #3498db, #9b59b6);
-        background-size: 200% 200%;
-        color: #fff;
-        text-decoration: none;
-        transition: background-position 0.5s;
-      }
-      .link-btn:hover {
-        background-position: 100% 0; /* Меняем позицию градиента при наведении */
+        letter-spacing: -0.02em;
+        color: var(--text);
       }
 
-      /* Эмодзи блок */
-      .emoji-row {
-        font-size: 2rem;
-        margin-top: 2rem;
+      .focus-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 16px;
       }
 
-      /* Бегущий кот */
-      .cat {
-        position: fixed;
-        bottom: 0;
-        left: -200px; /* Начинаем за левым краем экрана */
-        width: 150px;
-        z-index: 999; /* Поверх всего */
-        animation: cat-run 10s linear infinite;
-      }
-      @keyframes cat-run {
-        0% {
-          transform: translateX(0);
-        }
-        100% {
-          transform: translateX(120vw); /* Движение за правую границу экрана */
-        }
+      .focus-list li {
+        display: grid;
+        gap: 3px;
       }
 
-      /* ----------------------
-       Футер (в самом низу)
-    ------------------------ */
-      .footer {
-        position: absolute;
-        bottom: 1rem;
-        width: 100%;
-        text-align: center;
-        font-size: 0.85rem;
-        opacity: 0.8;
+      .focus-label {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--accent);
       }
 
-      /* ----------------------
-       Модальное (плавающее) окно,
-       которое будет открываться по Konami-коду
-    ------------------------ */
-      #vaporwaveModal {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0.7);
-        width: 80%;
-        max-width: 800px;
-        background: rgba(255, 0, 255, 0.2); /* полупрозрачная заливка */
-        border: 2px solid magenta;
-        backdrop-filter: blur(10px);
-        padding: 1rem;
-        z-index: 99999;
-        display: none; /* по умолчанию скрыто */
+      .focus-text {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
       }
-      #vaporwaveModal.active {
-        display: block;
+
+      /* Interactive terminal card */
+      .terminal-box {
+        margin-top: 24px;
+        background: #0a0c0f;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
       }
-      #vaporwaveModal h3 {
-        text-align: center;
-        color: magenta;
-        text-shadow: 0 0 5px cyan;
-        margin-bottom: 1rem;
+
+      .terminal-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-elevated);
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--text-muted);
       }
-      #vaporwaveClose {
-        background: none;
-        border: 2px solid magenta;
-        color: magenta;
-        padding: 0.3rem 0.6rem;
+
+      .terminal-cmds {
+        display: flex;
+        gap: 6px;
+      }
+
+      .term-chip {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        padding: 2px 8px;
+        border-radius: 4px;
         cursor: pointer;
-        float: right;
+        transition: border-color 0.15s, color 0.15s, background 0.15s;
       }
-      #vaporwaveClose:hover {
-        background: magenta;
-        color: #000;
+
+      .term-chip:hover,
+      .term-chip[aria-pressed="true"] {
+        border-color: var(--border-strong);
+        color: var(--accent);
+        background: var(--bg-hover);
       }
-      /* iframe */
-      #vaporwaveVideo {
-        width: 100%;
-        height: 450px;
-        border: none;
+
+      .terminal-body {
+        margin: 0;
+        padding: 16px 18px;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        line-height: 1.6;
+        color: var(--text-secondary);
+        overflow-x: auto;
+        white-space: pre-wrap;
+        min-height: 132px;
       }
-      /* Анимация при открытии (по желанию) */
-      #vaporwaveModal.active {
-        animation: popIn 0.5s ease forwards;
+
+      .terminal-body .prompt {
+        color: var(--accent);
       }
-      @keyframes popIn {
-        0% {
-          opacity: 0;
-          transform: translate(-50%, -50%) scale(0.5);
+
+      .terminal-body .cmd-out {
+        color: var(--text);
+      }
+
+      /* Contact & Footer */
+      .contact-grid {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+
+      .contact-copy {
+        max-width: 52ch;
+        margin: 10px 0 0;
+        color: var(--text-secondary);
+        font-size: 0.98rem;
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .copy-toast {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--accent);
+        opacity: 0;
+        transition: opacity 0.2s var(--ease-out);
+      }
+
+      .copy-toast.visible {
+        opacity: 1;
+      }
+
+      .site-footer {
+        padding: 36px 0 48px;
+        color: var(--text-muted);
+        font-size: 0.86rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .footer-note {
+        margin: 0;
+        max-width: 60ch;
+      }
+
+      .footer-cat {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      @media (max-width: 820px) {
+        .hero {
+          padding: 48px 0 44px;
         }
-        100% {
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
+
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+
+        .portrait-frame {
+          max-width: 280px;
+        }
+
+        .project-link {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+        .project-meta {
+          justify-content: flex-start;
+        }
+
+        .two-col {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .nav-links {
+          display: none;
+        }
+
+        section.block {
+          padding: 48px 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
         }
       }
     </style>
   </head>
+
   <body>
-    <!-- Canvas для анимации «Матрицы» -->
-    <canvas id="matrixCanvas"></canvas>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>blackzeshi</span>
+        </a>
 
-    <!-- След курсора -->
-    <div id="cursorGlow"></div>
+        <div class="header-right">
+          <nav class="nav-links" aria-label="Primary">
+            <a href="#projects" data-i18n="nav_projects">Projects</a>
+            <a href="#focus" data-i18n="nav_focus">Focus</a>
+            <a href="#contact" data-i18n="nav_contact">Contact</a>
+          </nav>
 
-    <!-- Бегущий кот (пример анимированного GIF) -->
-    <img
-      src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif"
-      alt="Running Cat"
-      class="cat"
-    />
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          </div>
+        </div>
+      </div>
+    </header>
 
-    <!-- Контент -->
-    <div class="content">
-      <!-- Аватарка -->
-      <img
-        src="https://raw.githubusercontent.com/zeshi09/zeshi09.github.io/refs/heads/main/photo_2025-03-16_23-52-53.jpg"
-        alt="avatar"
-        class="avatar"
-      />
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title">blackzeshi</h1>
+            <p class="hero-role" data-i18n="hero_role">
+              AppSec Engineer · Rust, Go &amp; TypeScript · NixOS / niri
+            </p>
+            <p class="hero-bio" data-i18n="hero_bio">
+              I break applications, harden AI agents, and build fast local-first developer and
+              Linux desktop tools. Daily-driving NixOS on Wayland, making hip-hop and art off the
+              clock.
+            </p>
 
-      <!-- Глитч-заголовок -->
-      <h1 class="glitch" data-text="$whoami blackzeshi">$whoami blackzeshi</h1>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                href="https://t.me/blackzeshi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 5 2 12.5l7 1.5M21 5l-2.5 14L9 14m12-9-9 9m0 0v5l3.5-3" />
+                </svg>
+                <span>Telegram</span>
+              </a>
 
-      <div class="description">
-        <p>
-          Я обожаю Linux и в частности NixOS, работаю AppSec инженером, люблю
-          код на Go и Rust, мне нравится хип-хоп и искусство! С мутными типами
-          не контачу!<br />
-          Со мной можно связаться в телеграме:
-          <a href="https://t.me/blackzeshi" target="_blank">@blackzeshi</a
-          ><br />
-          Мой GitHub:
-          <a href="https://github.com/zeshi09" target="_blank"
-            >github.com/zeshi09</a
-          >
+              <a
+                class="btn"
+                href="https://github.com/zeshi09"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a class="btn" href="mailto:sergey_zhuzhgov@mail.ru">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="portrait-frame">
+            <img
+              class="portrait-img"
+              src="./photo_2025-03-16_23-52-53.jpg"
+              alt="blackzeshi portrait"
+              width="400"
+              height="500"
+            />
+            <figcaption class="portrait-caption">
+              <span>zeshi09</span>
+              <span>nixos · niri · appsec</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block" id="projects">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="projects_title">Selected Projects</h2>
+            <div class="filter-bar" role="group" aria-label="Filter projects">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="filter_all">All</button>
+              <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false" data-i18n="filter_ai">AI &amp; AppSec</button>
+              <button type="button" class="filter-btn" data-filter="linux" aria-pressed="false" data-i18n="filter_linux">Wayland &amp; Linux</button>
+              <button type="button" class="filter-btn" data-filter="go" aria-pressed="false" data-i18n="filter_go">Go &amp; TUI</button>
+            </div>
+          </div>
+
+          <ul class="project-list">
+            <li class="project-item" data-cats="linux">
+              <a class="project-link" href="https://github.com/zeshi09/zeshicast" target="_blank" rel="noopener noreferrer">
+                <div class="project-name-wrap">
+                  <span class="project-name">zeshicast</span>
+                </div>
+                <p class="project-desc" data-i18n="proj_zeshicast">
+                  Raycast-like launcher and Wayland service daemon for niri — built-in notification daemon, MPRIS media, text+image clipboard history, and extensions (kube, docker, gh).
+                </p>
+                <div class="project-meta">
+                  <span class="tag">Rust</span>
+                  <span class="tag">GTK4</span>
+                  <span class="tag">Wayland</span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </div>
+              </a>
+            </li>
+
+            <li class="project-item" data-cats="ai">
+              <a class="project-link" href="https://github.com/zeshi09/pi-lcm-v2" target="_blank" rel="noopener noreferrer">
+                <div class="project-name-wrap">
+                  <span class="project-name">pi-lcm-v2</span>
+                </div>
+                <p class="project-desc" data-i18n="proj_pilcm">
+                  Lossless Context Management v2 for Pi Coding Agent — hierarchical DAG compaction backed by node:sqlite + FTS5 with zero native npm dependencies.
+                </p>
+                <div class="project-meta">
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">SQLite FTS5</span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </div>
+              </a>
+            </li>
+
+            <li class="project-item" data-cats="ai">
+              <a class="project-link" href="https://github.com/zeshi09/pi-monty-sandbox" target="_blank" rel="noopener noreferrer">
+                <div class="project-name-wrap">
+                  <span class="project-name">pi-monty-sandbox</span>
+                </div>
+                <p class="project-desc" data-i18n="proj_monty">
+                  Crash-isolated Python 3.15 execution sandbox extension for Pi Coding Agent powered by Pydantic Monty (a memory-safe Rust Python VM).
+                </p>
+                <div class="project-meta">
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">Rust VM</span>
+                  <span class="tag">Sandbox</span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </div>
+              </a>
+            </li>
+
+            <li class="project-item" data-cats="ai">
+              <a class="project-link" href="https://github.com/zeshi09/ai-agent-sec-demo" target="_blank" rel="noopener noreferrer">
+                <div class="project-name-wrap">
+                  <span class="project-name">ai-agent-sec-demo</span>
+                </div>
+                <p class="project-desc" data-i18n="proj_aisec">
+                  Hands-on lab for the talk "Hacking &amp; Hardening an AI Agent in 60 Minutes" — indirect prompt injection and deterministic code-level defenses.
+                </p>
+                <div class="project-meta">
+                  <span class="tag">Python</span>
+                  <span class="tag">AppSec</span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </div>
+              </a>
+            </li>
+
+            <li class="project-item" data-cats="go linux">
+              <a class="project-link" href="https://github.com/zeshi09/gofi_se" target="_blank" rel="noopener noreferrer">
+                <div class="project-name-wrap">
+                  <span class="project-name">gofi_se</span>
+                </div>
+                <p class="project-desc" data-i18n="proj_gofi">
+                  Minimalist terminal TUI launcher written in Go, inspired by Clipse and packaged with Nix flakes.
+                </p>
+                <div class="project-meta">
+                  <span class="tag">Go</span>
+                  <span class="tag">TUI</span>
+                  <span class="tag">Nix</span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </div>
+              </a>
+            </li>
+
+            <li class="project-item" data-cats="go linux">
+              <a class="project-link" href="https://github.com/zeshi09/zeshifyd" target="_blank" rel="noopener noreferrer">
+                <div class="project-name-wrap">
+                  <span class="project-name">zeshifyd</span>
+                </div>
+                <p class="project-desc" data-i18n="proj_zeshifyd">
+                  Lightweight Wayland-native notification daemon in Go over D-Bus with JSON output and zeshifyctl CLI for Waybar.
+                </p>
+                <div class="project-meta">
+                  <span class="tag">Go</span>
+                  <span class="tag">D-Bus</span>
+                  <span class="tag">Wayland</span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </div>
+              </a>
+            </li>
+
+            <li class="project-item" data-cats="go ai">
+              <a class="project-link" href="https://github.com/zeshi09/ipenrich" target="_blank" rel="noopener noreferrer">
+                <div class="project-name-wrap">
+                  <span class="project-name">ipenrich</span>
+                </div>
+                <p class="project-desc" data-i18n="proj_ipenrich">
+                  Terminal TUI dashboard in Go that parses server logs and enriches IP addresses via GeoIP, AbuseIPDB, and VirusTotal.
+                </p>
+                <div class="project-meta">
+                  <span class="tag">Go</span>
+                  <span class="tag">TUI</span>
+                  <span class="tag">AppSec</span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </div>
+              </a>
+            </li>
+
+            <li class="project-item" data-cats="linux">
+              <a class="project-link" href="https://github.com/zeshi09/NixOS" target="_blank" rel="noopener noreferrer">
+                <div class="project-name-wrap">
+                  <span class="project-name">NixOS</span>
+                </div>
+                <p class="project-desc" data-i18n="proj_nixos">
+                  Declarative NixOS workstation configuration, flakes, and Wayland desktop setup.
+                </p>
+                <div class="project-meta">
+                  <span class="tag">Nix</span>
+                  <span class="tag">Linux</span>
+                  <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" id="focus">
+        <div class="container two-col">
+          <div>
+            <h2 class="col-heading" data-i18n="focus_title">Focus &amp; Stack</h2>
+            <ul class="focus-list">
+              <li>
+                <span class="focus-label">appsec &amp; ai security</span>
+                <span class="focus-text" data-i18n="focus_sec">
+                  Application security, AI agent threat modeling, sandboxing, indirect prompt injection defenses, and Frida instrumentation.
+                </span>
+              </li>
+              <li>
+                <span class="focus-label">systems &amp; tooling</span>
+                <span class="focus-text" data-i18n="focus_sys">
+                  Rust, Go, TypeScript, and Python — CLI/TUI utilities, D-Bus services, and local-first developer extensions.
+                </span>
+              </li>
+              <li>
+                <span class="focus-label">environment</span>
+                <span class="focus-text" data-i18n="focus_env">
+                  NixOS with flakes, Wayland (niri), terminal-first workflows, and reproducible setups.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="col-heading" data-i18n="off_title">Off the keyboard</h2>
+            <p class="focus-text" style="margin: 0" data-i18n="off_copy">
+              Into hip-hop, making music, and visual art. Open to interesting engineering and
+              security conversations — no shady stuff.
+            </p>
+
+            <div class="terminal-box">
+              <div class="terminal-bar">
+                <span>zeshi@nixos:~</span>
+                <div class="terminal-cmds" role="group" aria-label="Terminal commands">
+                  <button type="button" class="term-chip" data-cmd="whoami" aria-pressed="true">whoami</button>
+                  <button type="button" class="term-chip" data-cmd="stack" aria-pressed="false">stack</button>
+                  <button type="button" class="term-chip" data-cmd="vibe" aria-pressed="false">vibe</button>
+                </div>
+              </div>
+              <pre class="terminal-body" id="termOut" aria-live="polite"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="contact">
+        <div class="container contact-grid">
+          <div>
+            <h2 class="section-title" data-i18n="contact_title">Get in touch</h2>
+            <p class="contact-copy" data-i18n="contact_copy">
+              Best way to reach me is Telegram. Open to AppSec discussions, open-source
+              collaborations, and interesting engineering challenges.
+            </p>
+          </div>
+
+          <div class="contact-links">
+            <a
+              class="btn btn-primary"
+              href="https://t.me/blackzeshi"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @blackzeshi
+            </a>
+            <button type="button" class="btn" id="copyEmailBtn" data-i18n="copy_email">
+              Copy email
+            </button>
+            <span class="copy-toast" id="copyToast" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-note" data-i18n="footer_note">
+          All this information security stuff is great, of course. Above all — take care of
+          yourself and your close ones.
         </p>
+        <span class="footer-cat" aria-hidden="true">/\__/\ (=^.^=)</span>
       </div>
+    </footer>
 
-      <!-- Эмодзи -->
-      <div class="emoji-row">💻🔓⚡🎤🎧🎶🎨🖌️🖼️</div>
-
-      <!-- Кнопки -->
-      <div class="links">
-        <a href="https://t.me/blackzeshi" class="link-btn" target="_blank"
-          >Telegram</a
-        >
-        <a href="https://github.com/zeshi09" class="link-btn" target="_blank"
-          >GitHub</a
-        >
-      </div>
-    </div>
-
-    <!-- Футер -->
-    <div class="footer">
-      &copy; 2025 blackzeshi | Все эти информационные безопасности - это конечно
-      хорошо. Но главное - берегите себя и своих близких.
-    </div>
-
-    <!-- Модальное окно (Vaporwave) для пасхалки -->
-    <div id="vaporwaveModal">
-      <button id="vaporwaveClose">X</button>
-      <h3>Vaporwave mode activated!</h3>
-      <!-- Пример видеоролика, который точно поддерживает встраивание:
-         Night Drive Vaperwave Mix -->
-      <iframe
-        id="vaporwaveVideo"
-        src="https://www.youtube.com/embed/93ASUImTedo?autoplay=1&mute=1"
-        allow="autoplay; encrypted-media"
-        allowfullscreen
-      >
-      </iframe>
-    </div>
-
-    <!-- Скрипт для анимации «Матрицы» -->
     <script>
-      const canvas = document.getElementById("matrixCanvas");
-      const ctx = canvas.getContext("2d");
+      const I18N = {
+        en: {
+          nav_projects: "Projects",
+          nav_focus: "Focus",
+          nav_contact: "Contact",
+          hero_role: "AppSec Engineer · Rust, Go & TypeScript · NixOS / niri",
+          hero_bio:
+            "I break applications, harden AI agents, and build fast local-first developer and Linux desktop tools. Daily-driving NixOS on Wayland, making hip-hop and art off the clock.",
+          projects_title: "Selected Projects",
+          filter_all: "All",
+          filter_ai: "AI & AppSec",
+          filter_linux: "Wayland & Linux",
+          filter_go: "Go & TUI",
+          proj_zeshicast:
+            "Raycast-like launcher and Wayland service daemon for niri — built-in notification daemon, MPRIS media, text+image clipboard history, and extensions (kube, docker, gh).",
+          proj_pilcm:
+            "Lossless Context Management v2 for Pi Coding Agent — hierarchical DAG compaction backed by node:sqlite + FTS5 with zero native npm dependencies.",
+          proj_monty:
+            "Crash-isolated Python 3.15 execution sandbox extension for Pi Coding Agent powered by Pydantic Monty (a memory-safe Rust Python VM).",
+          proj_aisec:
+            'Hands-on lab for the talk "Hacking & Hardening an AI Agent in 60 Minutes" — indirect prompt injection and deterministic code-level defenses.',
+          proj_gofi:
+            "Minimalist terminal TUI launcher written in Go, inspired by Clipse and packaged with Nix flakes.",
+          proj_zeshifyd:
+            "Lightweight Wayland-native notification daemon in Go over D-Bus with JSON output and zeshifyctl CLI for Waybar.",
+          proj_ipenrich:
+            "Terminal TUI dashboard in Go that parses server logs and enriches IP addresses via GeoIP, AbuseIPDB, and VirusTotal.",
+          proj_nixos:
+            "Declarative NixOS workstation configuration, flakes, and Wayland desktop setup.",
+          focus_title: "Focus & Stack",
+          focus_sec:
+            "Application security, AI agent threat modeling, sandboxing, indirect prompt injection defenses, and Frida instrumentation.",
+          focus_sys:
+            "Rust, Go, TypeScript, and Python — CLI/TUI utilities, D-Bus services, and local-first developer extensions.",
+          focus_env:
+            "NixOS with flakes, Wayland (niri), terminal-first workflows, and reproducible setups.",
+          off_title: "Off the keyboard",
+          off_copy:
+            "Into hip-hop, making music, and visual art. Open to interesting engineering and security conversations — no shady stuff.",
+          contact_title: "Get in touch",
+          contact_copy:
+            "Best way to reach me is Telegram. Open to AppSec discussions, open-source collaborations, and interesting engineering challenges.",
+          copy_email: "Copy email",
+          copied: "Copied: sergey_zhuzhgov@mail.ru",
+          footer_note:
+            "All this information security stuff is great, of course. Above all — take care of yourself and your close ones.",
+        },
+        ru: {
+          nav_projects: "Проекты",
+          nav_focus: "Фокус",
+          nav_contact: "Контакты",
+          hero_role: "AppSec-инженер · Rust, Go и TypeScript · NixOS / niri",
+          hero_bio:
+            "Ломаю и защищаю приложения, строю безопасные песочницы для ИИ-агентов и пишу быстрые local-first инструменты для Linux и разработчиков. Живу на NixOS с Wayland, в свободное время делаю музыку и люблю хип-хоп и искусство.",
+          projects_title: "Избранные проекты",
+          filter_all: "Все",
+          filter_ai: "AI и AppSec",
+          filter_linux: "Wayland и Linux",
+          filter_go: "Go и TUI",
+          proj_zeshicast:
+            "Raycast-подобный лаунчер и системный демон для Wayland (niri) на Rust + GTK4 — уведомления, MPRIS, буфер обмена (текст + картинки) и расширения (kube, docker, gh).",
+          proj_pilcm:
+            "Lossless Context Management v2 для Pi Coding Agent — иерархическая DAG-компактификация контекста на node:sqlite + FTS5 без нативных npm-зависимостей.",
+          proj_monty:
+            "Изолированная Python 3.15 песочница для Pi Coding Agent на базе Pydantic Monty (безопасной Rust VM для Python).",
+          proj_aisec:
+            "Демо-стенд к лекции «Взлом и починка ИИ-агента за 60 минут» — Indirect Prompt Injection и детерминированная защита на уровне кода.",
+          proj_gofi:
+            "Минималистичный TUI-лаунчер на Go в духе Clipse с установкой через Nix flake.",
+          proj_zeshifyd:
+            "Лёгкий нативный Wayland-демон уведомлений на Go поверх D-Bus с выводом в JSON и CLI zeshifyctl для Waybar.",
+          proj_ipenrich:
+            "Терминальный TUI-дашборд на Go для парсинга логов и обогащения IP через GeoIP, AbuseIPDB и VirusTotal.",
+          proj_nixos:
+            "Декларативная конфигурация рабочей станции на NixOS, flakes и окружение Wayland.",
+          focus_title: "Фокус и стек",
+          focus_sec:
+            "Application Security, безопасность ИИ-агентов, песочницы, защита от indirect prompt injection, автоматизация и Frida.",
+          focus_sys:
+            "Rust, Go, TypeScript и Python — CLI/TUI-утилиты, D-Bus сервисы и local-first расширения для агентов.",
+          focus_env:
+            "NixOS на flakes, Wayland (niri), terminal-first воркфлоу и воспроизводимые конфиги.",
+          off_title: "Вне кода",
+          off_copy:
+            "Люблю хип-хоп, музыку и искусство. Открыт к интересным инженерным и AppSec-диалогам — с мутными типами не контачу.",
+          contact_title: "Связаться",
+          contact_copy:
+            "Быстрее всего отвечаю в Telegram. Открыт к обсуждению AppSec, опенсорс-коллаборациям и интересным инженерным задачам.",
+          copy_email: "Скопировать email",
+          copied: "Скопировано: sergey_zhuzhgov@mail.ru",
+          footer_note:
+            "Все эти информационные безопасности — это конечно хорошо. Но главное — берегите себя и своих близких.",
+        },
+      };
 
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+      const TERMINAL = {
+        whoami: {
+          en: "$ whoami\nblackzeshi (zeshi09)\nrole:    AppSec Engineer & Systems Builder\nos:      NixOS (Wayland / niri)\nstatus:  breaking things & shipping tools",
+          ru: "$ whoami\nblackzeshi (zeshi09)\nrole:    AppSec-инженер и разработчик инструментов\nos:      NixOS (Wayland / niri)\nstatus:  ломаю небезопасное, собираю полезное",
+        },
+        stack: {
+          en: "$ cat ~/.stack\nlangs:   Rust · Go · TypeScript · Python · Nix\nappsec:  AI agent sandboxing · Frida · web/API\ndesktop: GTK4 · D-Bus · Wayland · TUI",
+          ru: "$ cat ~/.stack\nязыки:   Rust · Go · TypeScript · Python · Nix\nappsec:  песочницы для ИИ-агентов · Frida · web/API\ndesktop: GTK4 · D-Bus · Wayland · TUI",
+        },
+        vibe: {
+          en: '$ fortune --cat\n /\\__/\\\n(=^.^=)  good vibes for u\n(")(")_/  hip-hop · music · art',
+          ru: '$ fortune --cat\n /\\__/\\\n(=^.^=)  good vibes for u\n(")(")_/  хип-хоп · музыка · искусство',
+        },
+      };
+
+      let currentLang = localStorage.getItem("zeshi_lang") || "en";
+      if (!I18N[currentLang]) currentLang = "en";
+      let currentCmd = "whoami";
+
+      const termOut = document.getElementById("termOut");
+
+      function renderTerminal() {
+        const raw = TERMINAL[currentCmd][currentLang];
+        const [firstLine, ...rest] = raw.split("\n");
+        termOut.innerHTML = "";
+        const promptSpan = document.createElement("span");
+        promptSpan.className = "prompt";
+        promptSpan.textContent = firstLine + "\n";
+        const bodySpan = document.createElement("span");
+        bodySpan.className = "cmd-out";
+        bodySpan.textContent = rest.join("\n");
+        termOut.append(promptSpan, bodySpan);
       }
-      resizeCanvas();
 
-      const matrixChars = "01";
-      const chars = matrixChars.split("");
-
-      const fontSize = 16;
-      let columns = canvas.width / fontSize;
-      let drops = [];
-
-      function initDrops() {
-        columns = canvas.width / fontSize;
-        drops = [];
-        for (let x = 0; x < columns; x++) {
-          drops[x] = 1;
-        }
-      }
-      initDrops();
-
-      function drawMatrix() {
-        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = "#0f0";
-        ctx.font = fontSize + "px monospace";
-
-        for (let i = 0; i < drops.length; i++) {
-          const text = chars[Math.floor(Math.random() * chars.length)];
-          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-          if (drops[i] * fontSize > canvas.height && Math.random() > 0.98) {
-            drops[i] = 0;
-          }
-          drops[i]++;
-        }
-        requestAnimationFrame(drawMatrix);
-      }
-      drawMatrix();
-
-      window.addEventListener("resize", () => {
-        resizeCanvas();
-        initDrops();
-      });
-
-      // След курсора
-      const glow = document.getElementById("cursorGlow");
-      window.addEventListener("mousemove", (e) => {
-        glow.style.left = e.pageX + "px";
-        glow.style.top = e.pageY + "px";
-      });
-
-      // Пасхалка (Konami-код)
-      let inputSequence = [];
-      const secretCode = "38,38,40,40"; // ↑↑↓↓←→←→BA
-
-      window.addEventListener("keydown", (e) => {
-        inputSequence.push(e.keyCode);
-        if (inputSequence.length > 10) {
-          inputSequence.shift();
-        }
-        if (inputSequence.toString().indexOf(secretCode) >= 0) {
-          // Активируем окно
-          document.getElementById("vaporwaveModal").classList.add("active");
-          inputSequence = [];
-        }
-      });
-
-      // Закрыть модалку
-      document
-        .getElementById("vaporwaveClose")
-        .addEventListener("click", () => {
-          document.getElementById("vaporwaveModal").classList.remove("active");
-          // Чтобы остановить видео — сбросить src (или убрать autoplay)
-          document.getElementById("vaporwaveVideo").src =
-            "https://www.youtube.com/embed/zeWKhxsROcM?autoplay=0&mute=1";
+      function applyLang(lang) {
+        currentLang = lang;
+        localStorage.setItem("zeshi_lang", lang);
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (I18N[lang][key]) el.textContent = I18N[lang][key];
         });
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+        });
+        renderTerminal();
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          document.querySelectorAll(".filter-btn").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          document.querySelectorAll(".project-item").forEach((item) => {
+            const cats = (item.dataset.cats || "").split(" ");
+            item.hidden = filter !== "all" && !cats.includes(filter);
+          });
+        });
+      });
+
+      document.querySelectorAll(".term-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          currentCmd = chip.dataset.cmd;
+          document.querySelectorAll(".term-chip").forEach((c) => {
+            c.setAttribute("aria-pressed", String(c === chip));
+          });
+          renderTerminal();
+        });
+      });
+
+      const copyBtn = document.getElementById("copyEmailBtn");
+      const copyToast = document.getElementById("copyToast");
+      let toastTimer = null;
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("sergey_zhuzhgov@mail.ru");
+          copyToast.textContent = I18N[currentLang].copied;
+          copyToast.classList.add("visible");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => copyToast.classList.remove("visible"), 2500);
+        } catch {
+          window.location.href = "mailto:sergey_zhuzhgov@mail.ru";
+        }
+      });
+
+      applyLang(currentLang);
     </script>
-      
-   
   </body>
 </html>
