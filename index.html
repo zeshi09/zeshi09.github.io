@@ -4,17 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="yandex-verification" content="0cb227c0e569b0be" />
-    <title>blackzeshi — AI Security Lead</title>
+    <title>blackzeshi</title>
     <meta
       name="description"
-      content="blackzeshi (zeshi09) — AI Security Lead, Rust enthusiast, NixOS and Wayland (niri) user building local-first Linux desktop and AI agent tools."
+      content="blackzeshi (zeshi09) — AI security, Rust, NixOS, small tools, music and art."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://zeshi09.github.io/" />
-    <meta property="og:title" content="blackzeshi — AI Security Lead" />
+    <meta property="og:title" content="blackzeshi" />
     <meta
       property="og:description"
-      content="AI Security Lead, Rust enthusiast, and NixOS / Wayland (niri) user building local-first Linux desktop and AI agent tools."
+      content="AI security, Rust, NixOS, small tools, music and art."
     />
     <meta name="theme-color" content="#09100b" />
 
@@ -26,8 +26,8 @@
     />
 
     <style>
-      /* hallmark v2.0.0 | theme: terminal (by request) | genre: atmospheric | shape: session | hero: split | signature: phosphor schematic portrait + unified diff */
-      /* critique: single-hue oklch phosphor ramp, zero radius, zero shadow, Martian Mono wide/narrow stretch, stepped transitions, real EN/RU content */
+      /* hallmark v2.0.0 | theme: terminal (by request) | genre: atmospheric | shape: quiet-profile | hero: split | signature: phosphor line-art portrait */
+      /* critique: understated copy, no repeated bio slogans, single-hue oklch phosphor ramp, zero radius, zero shadow, Martian Mono wide/narrow stretch */
 
       :root {
         --color-paper: oklch(12.5% 0.012 150);
@@ -42,29 +42,21 @@
         --color-accent-ink: oklch(14% 0.02 150);
         --color-focus: oklch(87% 0.2 142);
         --color-accent-wash: oklch(23% 0.06 145);
-        --glyph-0: oklch(30% 0.06 146);
-        --glyph-1: oklch(38% 0.08 145);
         --glyph-2: oklch(47% 0.11 144);
-        --glyph-3: oklch(57% 0.14 143);
         --glyph-4: oklch(67% 0.17 142);
-        --glyph-5: oklch(77% 0.19 142);
-        --glyph-6: oklch(86% 0.2 141);
         --glyph-7: oklch(94% 0.12 138);
 
         --font-display: "Martian Mono", ui-monospace, monospace;
         --font-body: var(--font-display);
-        --font-outlier: var(--font-display);
 
         --radius-card: 0;
-        --radius-pill: 0;
         --rule-hair: 1px;
-        --shadow-card: none;
         --tracking-display: -0.02em;
         --display-weight: 500;
         --stretch-display: 112.5%;
         --stretch-body: 87.5%;
         --dur-micro: 120ms;
-        --container-max: 1160px;
+        --container-max: 1040px;
       }
 
       *,
@@ -109,8 +101,7 @@
       }
 
       h1,
-      h2,
-      h3 {
+      h2 {
         margin: 0;
         font-family: var(--font-display);
         font-weight: var(--display-weight);
@@ -141,7 +132,7 @@
         padding-inline: 28px;
       }
 
-      /* Top tmux-style status bar */
+      /* Topbar */
       .topbar {
         position: sticky;
         top: 0;
@@ -167,12 +158,12 @@
       .brand-block {
         display: inline-flex;
         align-items: center;
-        padding: 0 16px;
+        padding: 0 14px;
         background-color: var(--color-accent);
         color: var(--color-accent-ink);
         font-weight: 700;
         font-stretch: var(--stretch-display);
-        font-size: 0.92rem;
+        font-size: 0.9rem;
         text-decoration: none;
         white-space: nowrap;
       }
@@ -185,15 +176,15 @@
       .nav-bar {
         display: flex;
         align-items: stretch;
-        margin-left: 12px;
+        margin-left: 10px;
       }
 
       .nav-bar a {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 0 14px;
-        font-size: 0.85rem;
+        padding: 0 12px;
+        font-size: 0.84rem;
         color: var(--color-muted);
         text-decoration: none;
         white-space: nowrap;
@@ -215,7 +206,6 @@
       .topbar-right {
         display: flex;
         align-items: stretch;
-        gap: 4px;
       }
 
       .lang-btn {
@@ -242,30 +232,15 @@
         color: var(--color-accent);
       }
 
-      .source-link {
-        display: inline-flex;
-        align-items: center;
-        padding: 0 12px;
-        font-size: 0.82rem;
-        color: var(--color-muted);
-        text-decoration: none;
-        border-left: var(--rule-hair) solid var(--color-rule);
-      }
-
-      .source-link:hover {
-        background-color: var(--color-paper-2);
-        color: var(--color-accent);
-      }
-
-      /* Split Hero */
+      /* Hero */
       .hero {
-        padding: 56px 0 64px;
+        padding: 64px 0 60px;
         border-bottom: var(--rule-hair) solid var(--color-rule);
       }
 
       .hero-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.72fr);
         gap: 48px;
         align-items: center;
       }
@@ -275,101 +250,26 @@
       }
 
       .hero-title {
-        font-size: clamp(2.4rem, 4.8vw, 3.6rem);
-        line-height: 1.08;
+        font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+        line-height: 1.1;
       }
 
       .hero-lead {
-        margin: 22px 0 0;
+        margin: 20px 0 0;
         max-width: 50ch;
-        font-size: 0.98rem;
+        font-size: 0.96rem;
         color: var(--color-ink-2);
       }
 
-      /* Command well in Hero */
-      .cmd-well {
-        margin-top: 30px;
-        background-color: var(--color-paper-2);
-        border: var(--rule-hair) solid var(--color-rule);
-        max-width: 520px;
-      }
-
-      .cmd-tabs {
-        display: flex;
-        border-bottom: var(--rule-hair) solid var(--color-rule);
-      }
-
-      .cmd-tab {
-        appearance: none;
-        border: 0;
-        border-bottom: 2px solid transparent;
-        background-color: transparent;
+      .hero-note {
+        margin: 12px 0 0;
+        max-width: 50ch;
+        font-size: 0.88rem;
         color: var(--color-muted);
-        font-family: var(--font-body);
-        font-stretch: var(--stretch-body);
-        font-size: 0.82rem;
-        padding: 9px 14px;
-        cursor: pointer;
-        transition: background-color var(--dur-micro) steps(1), color var(--dur-micro) steps(1);
-      }
-
-      .cmd-tab:hover {
-        color: var(--color-ink);
-        background-color: var(--color-paper-3);
-      }
-
-      .cmd-tab[aria-pressed="true"] {
-        color: var(--color-ink);
-        border-bottom-color: var(--color-accent);
-        background-color: var(--color-accent-wash);
-      }
-
-      .cmd-line {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 14px 16px;
-        font-size: 0.95rem;
-        overflow-x: auto;
-      }
-
-      .cmd-text {
-        white-space: nowrap;
-      }
-
-      .prompt-glyph {
-        color: var(--color-muted);
-        margin-right: 8px;
-        user-select: none;
-      }
-
-      .cmd-arg {
-        color: var(--color-accent);
-      }
-
-      .cmd-copy {
-        appearance: none;
-        border: var(--rule-hair) solid var(--color-rule-2);
-        background-color: var(--color-paper);
-        color: var(--color-ink-2);
-        font-family: var(--font-body);
-        font-stretch: var(--stretch-body);
-        font-size: 0.78rem;
-        padding: 5px 10px;
-        cursor: pointer;
-        flex-shrink: 0;
-        transition: background-color var(--dur-micro) steps(1), color var(--dur-micro) steps(1);
-      }
-
-      .cmd-copy:hover {
-        background-color: var(--color-paper-3);
-        color: var(--color-accent);
-        border-color: var(--color-accent);
       }
 
       .hero-actions {
-        margin-top: 22px;
+        margin-top: 28px;
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
@@ -379,10 +279,10 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 11px 18px;
+        padding: 10px 16px;
         font-family: var(--font-display);
         font-stretch: var(--stretch-display);
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         font-weight: 500;
         text-decoration: none;
         border-radius: var(--radius-card);
@@ -404,7 +304,7 @@
       .btn--secondary {
         background-color: transparent;
         color: var(--color-ink-2);
-        border: var(--rule-hair) solid var(--color-ink-2);
+        border: var(--rule-hair) solid var(--color-rule-2);
       }
 
       .btn--secondary:hover {
@@ -413,16 +313,7 @@
         border-color: var(--color-accent);
       }
 
-      .hero-meta {
-        margin-top: 20px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 18px;
-        font-size: 0.8rem;
-        color: var(--color-muted);
-      }
-
-      /* Portrait diagram frame (square, 1px rule, zero shadow) */
+      /* Clean Portrait Frame */
       .portrait-panel {
         margin: 0;
         background-color: var(--color-paper-2);
@@ -440,16 +331,15 @@
       .portrait-bar {
         display: flex;
         justify-content: space-between;
-        gap: 12px;
-        padding: 9px 14px;
+        padding: 8px 12px;
         border-top: var(--rule-hair) solid var(--color-rule);
         font-size: 0.78rem;
         color: var(--color-muted);
       }
 
-      /* Sections */
+      /* Projects */
       section.band {
-        padding: 64px 0;
+        padding: 56px 0;
         border-bottom: var(--rule-hair) solid var(--color-rule);
       }
 
@@ -459,21 +349,13 @@
         justify-content: space-between;
         gap: 20px;
         flex-wrap: wrap;
-        margin-bottom: 28px;
+        margin-bottom: 24px;
       }
 
       .band-title {
-        font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+        font-size: clamp(1.35rem, 2.4vw, 1.75rem);
       }
 
-      .band-sub {
-        margin: 0;
-        max-width: 44ch;
-        font-size: 0.9rem;
-        color: var(--color-muted);
-      }
-
-      /* Filter tabs */
       .filter-tabs {
         display: flex;
         border: var(--rule-hair) solid var(--color-rule);
@@ -489,8 +371,8 @@
         color: var(--color-muted);
         font-family: var(--font-body);
         font-stretch: var(--stretch-body);
-        font-size: 0.82rem;
-        padding: 8px 14px;
+        font-size: 0.8rem;
+        padding: 7px 13px;
         cursor: pointer;
         transition: background-color var(--dur-micro) steps(1), color var(--dur-micro) steps(1);
       }
@@ -510,7 +392,6 @@
         border-bottom-color: var(--color-accent);
       }
 
-      /* Man-page reference rows for projects */
       .ref-table {
         list-style: none;
         margin: 0;
@@ -528,10 +409,10 @@
 
       .ref-link {
         display: grid;
-        grid-template-columns: 210px 210px minmax(0, 1fr);
-        gap: 12px 24px;
+        grid-template-columns: 195px 195px minmax(0, 1fr);
+        gap: 10px 22px;
         align-items: baseline;
-        padding: 18px 12px;
+        padding: 16px 12px;
         text-decoration: none;
         color: var(--color-ink);
         transition: background-color var(--dur-micro) steps(1);
@@ -546,7 +427,7 @@
         font-family: var(--font-display);
         font-stretch: var(--stretch-display);
         font-weight: 500;
-        font-size: 1rem;
+        font-size: 0.96rem;
         color: var(--color-ink);
       }
 
@@ -555,168 +436,28 @@
       }
 
       .ref-flags {
-        font-size: 0.82rem;
+        font-size: 0.8rem;
+        color: var(--color-muted);
+      }
+
+      .ref-link:hover .ref-flags {
         color: var(--color-accent);
       }
 
       .ref-desc {
         margin: 0;
-        font-size: 0.9rem;
-        color: var(--color-ink-2);
-      }
-
-      /* Unified Diff section (Hallmark Terminal Range) */
-      .diff-well {
-        background-color: var(--color-paper-2);
-        border: var(--rule-hair) solid var(--color-rule);
-        overflow-x: auto;
-      }
-
-      .diff-head {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 10px 16px;
-        border-bottom: var(--rule-hair) solid var(--color-rule-2);
-        font-size: 0.82rem;
-        color: var(--color-muted);
-      }
-
-      .diff-lines {
-        list-style: none;
-        margin: 0;
-        padding: 12px 0;
-      }
-
-      .diff-line {
-        display: grid;
-        grid-template-columns: 44px minmax(0, 1fr);
-        gap: 12px;
-        padding: 6px 16px;
-        font-size: 0.95rem;
-      }
-
-      .diff-ln {
-        color: var(--color-rule-2);
-        text-align: right;
-        user-select: none;
-      }
-
-      .diff-hunk {
-        color: var(--color-muted);
-        font-size: 0.84rem;
-      }
-
-      .diff-del {
-        color: var(--color-muted);
-      }
-
-      .diff-del .diff-code::before {
-        content: "- ";
-        color: var(--color-muted);
-      }
-
-      .diff-add {
-        background-color: var(--color-accent-wash);
-        color: var(--color-ink);
-      }
-
-      .diff-add .diff-code::before {
-        content: "+ ";
-        color: var(--color-accent);
-      }
-
-      /* Interactive Shell Session + ASCII Architecture */
-      .session-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-        gap: 24px;
-        align-items: stretch;
-      }
-
-      .well {
-        background-color: var(--color-paper-2);
-        border: var(--rule-hair) solid var(--color-rule);
-        display: flex;
-        flex-direction: column;
-      }
-
-      .well-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 8px 14px;
-        border-bottom: var(--rule-hair) solid var(--color-rule);
-        font-size: 0.8rem;
-        color: var(--color-muted);
-      }
-
-      .session-cmds {
-        display: flex;
-        gap: 4px;
-      }
-
-      .session-btn {
-        appearance: none;
-        border: var(--rule-hair) solid var(--color-rule);
-        background-color: var(--color-paper);
-        color: var(--color-muted);
-        font-family: var(--font-body);
-        font-stretch: var(--stretch-body);
-        font-size: 0.78rem;
-        padding: 3px 9px;
-        cursor: pointer;
-        transition: background-color var(--dur-micro) steps(1), color var(--dur-micro) steps(1);
-      }
-
-      .session-btn:hover {
-        color: var(--color-ink);
-        background-color: var(--color-paper-3);
-      }
-
-      .session-btn[aria-pressed="true"] {
-        background-color: var(--color-accent-wash);
-        color: var(--color-accent);
-        border-color: var(--color-accent);
-      }
-
-      .session-out {
-        margin: 0;
-        padding: 18px;
-        font-family: var(--font-body);
-        font-stretch: var(--stretch-body);
         font-size: 0.88rem;
-        line-height: 1.65;
-        color: var(--color-ink);
-        white-space: pre-wrap;
-        overflow-x: auto;
-        flex: 1;
-      }
-
-      .session-prompt {
-        color: var(--color-accent);
-      }
-
-      .ascii-diagram {
-        margin: 0;
-        padding: 18px;
-        font-family: var(--font-body);
-        font-stretch: var(--stretch-body);
-        font-size: 0.84rem;
-        line-height: 1.55;
         color: var(--color-ink-2);
-        white-space: pre;
-        overflow-x: auto;
-        flex: 1;
       }
 
-      .ascii-hi {
-        color: var(--color-accent);
+      /* Footer */
+      .site-footer {
+        padding: 36px 0 48px;
+        font-size: 0.84rem;
+        color: var(--color-muted);
       }
 
-      /* Contact & Footer */
-      .contact-row {
+      .footer-inner {
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
@@ -724,58 +465,51 @@
         flex-wrap: wrap;
       }
 
-      .contact-text {
-        margin: 12px 0 0;
-        max-width: 52ch;
-        font-size: 0.94rem;
-        color: var(--color-ink-2);
+      .footer-left {
+        display: grid;
+        gap: 12px;
       }
 
-      .site-footer {
-        padding: 28px 0 40px;
-        font-size: 0.82rem;
-        color: var(--color-muted);
-      }
-
-      .footer-inner {
+      .footer-links {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
+        gap: 18px;
         flex-wrap: wrap;
       }
 
       .footer-quote {
         margin: 0;
-        max-width: 62ch;
+        max-width: 58ch;
+        color: var(--color-muted);
       }
 
       .footer-cat {
+        margin: 0;
+        font-family: var(--font-body);
+        font-stretch: var(--stretch-body);
+        font-size: 0.82rem;
+        line-height: 1.25;
         color: var(--color-accent);
-        white-space: nowrap;
+        white-space: pre;
+        user-select: none;
       }
 
-      @media (max-width: 900px) {
+      @media (max-width: 860px) {
         .hero-grid {
           grid-template-columns: 1fr;
           gap: 32px;
         }
 
         .portrait-panel {
-          max-width: 340px;
+          max-width: 300px;
         }
 
         .ref-link {
           grid-template-columns: 1fr;
           gap: 6px;
         }
-
-        .session-grid {
-          grid-template-columns: 1fr;
-        }
       }
 
-      @media (max-width: 640px) {
+      @media (max-width: 600px) {
         .container {
           padding-inline: 16px;
         }
@@ -785,11 +519,11 @@
         }
 
         .hero {
-          padding: 36px 0 44px;
+          padding: 40px 0 44px;
         }
 
         section.band {
-          padding: 44px 0;
+          padding: 40px 0;
         }
       }
 
@@ -815,16 +549,13 @@
           <a class="brand-block" href="#top">blackzeshi</a>
           <nav class="nav-bar" aria-label="Primary">
             <a href="#projects"><span class="nav-idx">1</span> <span data-i18n="nav_projects">projects</span></a>
-            <a href="#diff"><span class="nav-idx">2</span> <span data-i18n="nav_diff">diff</span></a>
-            <a href="#session"><span class="nav-idx">3</span> <span data-i18n="nav_session">session</span></a>
-            <a href="#contact"><span class="nav-idx">4</span> <span data-i18n="nav_contact">contact</span></a>
+            <a href="#contact"><span class="nav-idx">2</span> <span data-i18n="nav_contact">contact</span></a>
           </nav>
         </div>
 
         <div class="topbar-right">
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">en</button>
           <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">ru</button>
-          <a class="source-link" href="https://github.com/zeshi09" target="_blank" rel="noopener noreferrer">source</a>
         </div>
       </div>
     </header>
@@ -833,38 +564,21 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <h1 class="hero-title" data-i18n="hero_title">AI Security Lead. Rust &amp; NixOS.</h1>
+            <h1 class="hero-title" data-i18n="hero_title">hi, i'm blackzeshi.</h1>
             <p class="hero-lead" data-i18n="hero_lead">
-              Focused on AI security, writing tools in Rust, and daily-driving NixOS on Wayland (niri).
+              AI Security Lead. Into Rust, NixOS, and building small tools for Linux and AI agents.
+            </p>
+            <p class="hero-note" data-i18n="hero_note">
+              Off the keyboard: hip-hop, music, and art. No shady stuff.
             </p>
 
-            <div class="cmd-well">
-              <div class="cmd-tabs" role="group" aria-label="Quick commands">
-                <button type="button" class="cmd-tab" data-quick="tg" aria-pressed="true">telegram</button>
-                <button type="button" class="cmd-tab" data-quick="gh" aria-pressed="false">github</button>
-                <button type="button" class="cmd-tab" data-quick="clone" aria-pressed="false">zeshicast</button>
-              </div>
-              <div class="cmd-line">
-                <span class="cmd-text">
-                  <span class="prompt-glyph">$</span><span id="quickCmd">open <span class="cmd-arg">https://t.me/blackzeshi</span></span>
-                </span>
-                <button type="button" class="cmd-copy" id="quickCopyBtn" data-i18n="btn_copy">copy</button>
-              </div>
-            </div>
-
             <div class="hero-actions">
-              <a class="btn btn--primary" href="https://t.me/blackzeshi" target="_blank" rel="noopener noreferrer" data-i18n="cta_tg">
-                open telegram
+              <a class="btn btn--primary" href="https://t.me/blackzeshi" target="_blank" rel="noopener noreferrer">
+                telegram
               </a>
-              <a class="btn btn--secondary" href="https://github.com/zeshi09" target="_blank" rel="noopener noreferrer" data-i18n="cta_gh">
-                github.com/zeshi09
+              <a class="btn btn--secondary" href="https://github.com/zeshi09" target="_blank" rel="noopener noreferrer">
+                github
               </a>
-            </div>
-
-            <div class="hero-meta">
-              <span>nixos / niri</span>
-              <span>rust</span>
-              <span data-i18n="meta_off">hip-hop / music / art</span>
             </div>
           </div>
 
@@ -873,7 +587,7 @@
               class="portrait-svg"
               viewBox="0 0 360 450"
               role="img"
-              aria-label="Phosphor schematic vector portrait of blackzeshi speaking into a microphone"
+              aria-label="Vector line-art portrait of blackzeshi speaking into a microphone"
               xmlns="http://www.w3.org/2000/svg"
             >
               <defs>
@@ -889,7 +603,6 @@
                 <rect width="360" height="450" fill="var(--color-paper)" />
                 <rect width="360" height="450" fill="url(#termGrid)" />
 
-                <!-- Corner registration ticks -->
                 <g stroke="var(--color-rule-2)" stroke-width="1" fill="none">
                   <path d="M 12 22 L 12 12 L 22 12" />
                   <path d="M 338 12 L 348 12 L 348 22" />
@@ -897,10 +610,9 @@
                   <path d="M 338 438 L 348 438 L 348 428" />
                 </g>
 
-                <!-- Faint phosphor target circle -->
                 <circle cx="188" cy="134" r="66" fill="none" stroke="var(--color-rule)" stroke-width="1" stroke-dasharray="3 5" />
 
-                <!-- Torso & oversized tee -->
+                <!-- Torso & tee -->
                 <path
                   d="M 150 208 C 122 218, 98 242, 82 288 L 62 362 L 106 378 L 124 334 L 118 456 L 314 456 L 312 368 L 344 352 C 338 292, 326 244, 294 218 C 272 200, 246 196, 224 196 Z"
                   fill="var(--color-paper-2)"
@@ -909,21 +621,18 @@
                   stroke-linejoin="round"
                 />
 
-                <!-- Collar -->
                 <path d="M 154 206 C 170 226, 208 226, 228 197" fill="none" stroke="var(--color-ink-2)" stroke-width="1.6" stroke-linecap="round" />
                 <path d="M 159 211 C 173 224, 204 224, 222 202" fill="none" stroke="var(--color-rule-2)" stroke-width="1" stroke-linecap="round" />
 
-                <!-- Sleeve patch -->
                 <g transform="translate(296 318) rotate(-14)">
                   <rect x="-14" y="-11" width="28" height="22" fill="var(--color-paper)" stroke="var(--color-accent)" stroke-width="1" />
                   <line x1="-9" y1="-3" x2="9" y2="-3" stroke="var(--color-muted)" stroke-width="1.1" />
                   <line x1="-9" y1="3" x2="6" y2="3" stroke="var(--color-muted)" stroke-width="1.1" />
                 </g>
 
-                <!-- Neck -->
                 <path d="M 164 182 L 160 207 C 176 221, 205 220, 222 199 L 222 174" fill="var(--color-paper-2)" stroke="var(--color-ink-2)" stroke-width="1.5" stroke-linejoin="round" />
 
-                <!-- Bald head silhouette -->
+                <!-- Head -->
                 <path
                   d="M 146 146 C 141 108, 152 68, 190 64 C 225 60, 243 89, 239 126 C 237 146, 230 165, 220 180 C 208 197, 191 203, 176 198 C 160 192, 150 172, 146 146 Z"
                   fill="var(--color-paper-2)"
@@ -932,14 +641,11 @@
                   stroke-linejoin="round"
                 />
 
-                <!-- Cranium highlight -->
                 <path d="M 164 82 C 178 72, 204 70, 218 82" fill="none" stroke="var(--glyph-4)" stroke-width="1.2" stroke-linecap="round" />
 
-                <!-- Ear -->
                 <path d="M 237 118 C 246 115, 250 128, 246 141 C 243 149, 237 151, 233 148" fill="var(--color-paper-2)" stroke="var(--color-ink)" stroke-width="1.6" stroke-linecap="round" />
                 <path d="M 240 126 C 243 129, 243 136, 239 140" fill="none" stroke="var(--color-muted)" stroke-width="1.1" stroke-linecap="round" />
 
-                <!-- Laughing eyes, brows & nose -->
                 <g fill="none" stroke="var(--color-ink)" stroke-linecap="round">
                   <path d="M 155 119 Q 165 114 174 118" stroke-width="1.3" stroke="var(--color-muted)" />
                   <path d="M 186 116 Q 198 111 210 116" stroke-width="1.3" stroke="var(--color-muted)" />
@@ -950,16 +656,15 @@
                   <path d="M 212 140 C 213 150, 209 158, 203 163" stroke-width="1.1" stroke="var(--color-muted)" />
                 </g>
 
-                <!-- Smile -->
                 <path d="M 164 160 Q 183 165 202 156 Q 198 176 182 177 Q 168 177 164 160 Z" fill="var(--color-paper)" stroke="var(--color-ink)" stroke-width="1.6" stroke-linejoin="round" />
                 <path d="M 168 164 Q 183 168 198 161" fill="none" stroke="var(--color-ink)" stroke-width="1.5" stroke-linecap="round" />
 
-                <!-- Viewer's left forearm + tattoo + bracelet -->
+                <!-- Left forearm + tattoo + bracelet -->
                 <path d="M 78 362 C 74 390, 86 416, 108 418 C 122 419, 134 402, 146 370 L 154 328 L 128 318 Z" fill="var(--color-paper-2)" stroke="var(--color-ink-2)" stroke-width="1.5" stroke-linejoin="round" />
                 <path d="M 88 378 C 96 368, 108 376, 102 390 C 96 402, 114 404, 122 388 C 128 376, 118 364, 132 354" fill="none" stroke="var(--glyph-2)" stroke-width="1.3" stroke-linecap="round" />
                 <path d="M 122 342 C 132 346, 141 350, 149 356" fill="none" stroke="var(--color-accent)" stroke-width="1.4" stroke-dasharray="3 2" stroke-linecap="round" />
 
-                <!-- Stage microphone -->
+                <!-- Mic -->
                 <g transform="translate(174 260) rotate(7)">
                   <rect x="-11" y="-58" width="22" height="32" rx="10" fill="var(--color-paper-3)" stroke="var(--color-ink)" stroke-width="1.6" />
                   <line x1="-10" y1="-48" x2="10" y2="-48" stroke="var(--color-rule-2)" stroke-width="1" />
@@ -971,11 +676,10 @@
                   <rect x="-6.5" y="62" width="13" height="7" fill="var(--color-accent)" />
                 </g>
 
-                <!-- Lower hand gripping mic -->
+                <!-- Hands & right forearm -->
                 <path d="M 140 288 C 148 276, 166 276, 174 286 C 178 296, 174 312, 162 318 C 148 324, 136 312, 140 288 Z" fill="var(--color-paper-2)" stroke="var(--color-ink)" stroke-width="1.5" />
                 <circle cx="152" cy="296" r="2.2" fill="none" stroke="var(--color-accent)" stroke-width="1.2" />
 
-                <!-- Viewer's right forearm + wristwatch + geometric tattoo -->
                 <path d="M 164 252 C 180 242, 200 246, 214 260 L 316 346 C 324 358, 316 382, 294 386 C 276 388, 256 376, 232 350 L 188 294 C 172 288, 158 274, 164 252 Z" fill="var(--color-paper-2)" stroke="var(--color-ink)" stroke-width="1.6" stroke-linejoin="round" />
 
                 <g transform="translate(226 286) rotate(-42)">
@@ -991,39 +695,16 @@
                   <path d="M 284 356 L 302 370" />
                 </g>
 
-                <!-- Upper hand fingers -->
                 <g fill="var(--color-paper-2)" stroke="var(--color-ink)" stroke-width="1.4" stroke-linecap="round">
                   <path d="M 160 250 C 170 246, 184 248, 190 255" />
                   <path d="M 157 260 C 168 256, 184 259, 190 266" />
                   <path d="M 157 270 C 168 267, 182 270, 188 276" />
                 </g>
-
-                <!-- Callouts in lowercase Martian Mono -->
-                <g font-size="9.5">
-                  <polyline points="20,44 126,44 150,74" fill="none" stroke="var(--color-rule-2)" stroke-width="1.1" />
-                  <rect x="147" y="71" width="6" height="6" fill="var(--color-accent)" />
-                  <text x="20" y="38" fill="var(--color-accent)">ai_sec.lead</text>
-
-                  <line x1="20" y1="210" x2="156" y2="210" stroke="var(--color-rule-2)" stroke-width="1.1" />
-                  <rect x="153" y="207" width="6" height="6" fill="var(--glyph-5)" />
-                  <text x="20" y="202" fill="var(--color-muted)">voice / music</text>
-                  <g fill="var(--glyph-4)">
-                    <rect x="20" y="217" width="2.5" height="6" />
-                    <rect x="26" y="214" width="2.5" height="12" />
-                    <rect x="32" y="216" width="2.5" height="8" />
-                    <rect x="38" y="213" width="2.5" height="14" />
-                    <rect x="44" y="217" width="2.5" height="6" />
-                  </g>
-
-                  <polyline points="340,174 282,174 256,204" fill="none" stroke="var(--color-rule-2)" stroke-width="1.1" />
-                  <rect x="253" y="201" width="6" height="6" fill="var(--color-accent)" />
-                  <text x="340" y="168" text-anchor="end" fill="var(--color-muted)">rust / nixos</text>
-                </g>
               </g>
             </svg>
             <figcaption class="portrait-bar">
               <span>zeshi09</span>
-              <span>ai security / rust / niri</span>
+              <span>blackzeshi</span>
             </figcaption>
           </figure>
         </div>
@@ -1032,11 +713,11 @@
       <section class="band" id="projects">
         <div class="container">
           <div class="band-head">
-            <h2 class="band-title" data-i18n="projects_title">Selected projects.</h2>
+            <h2 class="band-title" data-i18n="projects_title">projects</h2>
             <div class="filter-tabs" role="group" aria-label="Filter projects">
               <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="filter_all">all</button>
               <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false" data-i18n="filter_ai">ai &amp; agents</button>
-              <button type="button" class="filter-btn" data-filter="linux" aria-pressed="false" data-i18n="filter_linux">wayland &amp; linux</button>
+              <button type="button" class="filter-btn" data-filter="linux" aria-pressed="false" data-i18n="filter_linux">linux</button>
             </div>
           </div>
 
@@ -1044,9 +725,9 @@
             <li class="ref-row" data-cats="linux">
               <a class="ref-link" href="https://github.com/zeshi09/zeshicast" target="_blank" rel="noopener noreferrer">
                 <span class="ref-name">zeshicast</span>
-                <span class="ref-flags">--rust --gtk4 --wayland</span>
+                <span class="ref-flags">rust / gtk4 / wayland</span>
                 <p class="ref-desc" data-i18n="proj_zeshicast">
-                  Raycast-like launcher and Wayland service daemon for niri: notifications, MPRIS media, text+image clipboard history, and extensions (kube, docker, gh).
+                  Raycast-like launcher and Wayland service daemon for niri: notifications, MPRIS, clipboard history, and extensions.
                 </p>
               </a>
             </li>
@@ -1054,9 +735,9 @@
             <li class="ref-row" data-cats="ai">
               <a class="ref-link" href="https://github.com/zeshi09/pi-monty-sandbox" target="_blank" rel="noopener noreferrer">
                 <span class="ref-name">pi-monty-sandbox</span>
-                <span class="ref-flags">--pi-agent --rust-vm</span>
+                <span class="ref-flags">pi agent / rust vm</span>
                 <p class="ref-desc" data-i18n="proj_monty">
-                  Crash-isolated Python 3.15 execution sandbox extension for Pi Coding Agent powered by Pydantic Monty.
+                  Isolated Python 3.15 execution sandbox extension for Pi Coding Agent powered by Pydantic Monty.
                 </p>
               </a>
             </li>
@@ -1064,9 +745,9 @@
             <li class="ref-row" data-cats="ai">
               <a class="ref-link" href="https://github.com/zeshi09/pi-lcm-v2" target="_blank" rel="noopener noreferrer">
                 <span class="ref-name">pi-lcm-v2</span>
-                <span class="ref-flags">--pi-agent --sqlite-fts5</span>
+                <span class="ref-flags">pi agent / sqlite fts5</span>
                 <p class="ref-desc" data-i18n="proj_pilcm">
-                  Lossless Context Management v2 for Pi Coding Agent: hierarchical DAG compaction with zero native runtime dependencies.
+                  Lossless Context Management v2 for Pi Coding Agent: DAG compaction with zero native dependencies.
                 </p>
               </a>
             </li>
@@ -1074,9 +755,9 @@
             <li class="ref-row" data-cats="ai">
               <a class="ref-link" href="https://github.com/zeshi09/ai-agent-sec-demo" target="_blank" rel="noopener noreferrer">
                 <span class="ref-name">ai-agent-sec-demo</span>
-                <span class="ref-flags">--ai-sec --python</span>
+                <span class="ref-flags">ai security / python</span>
                 <p class="ref-desc" data-i18n="proj_aisec">
-                  Hands-on lab for the talk "Hacking &amp; Hardening an AI Agent in 60 Minutes": indirect prompt injection and deterministic code-level defenses.
+                  Demo lab for the talk "Hacking &amp; Hardening an AI Agent in 60 Minutes": indirect prompt injection and code-level defenses.
                 </p>
               </a>
             </li>
@@ -1084,9 +765,9 @@
             <li class="ref-row" data-cats="linux">
               <a class="ref-link" href="https://github.com/zeshi09/gofi_se" target="_blank" rel="noopener noreferrer">
                 <span class="ref-name">gofi_se</span>
-                <span class="ref-flags">--go --tui --nix</span>
+                <span class="ref-flags">go / tui / nix</span>
                 <p class="ref-desc" data-i18n="proj_gofi">
-                  Minimalist terminal TUI launcher inspired by Clipse, packaged with Nix flakes.
+                  Minimalist TUI launcher inspired by Clipse, packaged with Nix flakes.
                 </p>
               </a>
             </li>
@@ -1094,131 +775,32 @@
             <li class="ref-row" data-cats="linux">
               <a class="ref-link" href="https://github.com/zeshi09/zeshifyd" target="_blank" rel="noopener noreferrer">
                 <span class="ref-name">zeshifyd</span>
-                <span class="ref-flags">--go --dbus --waybar</span>
+                <span class="ref-flags">go / d-bus / waybar</span>
                 <p class="ref-desc" data-i18n="proj_zeshifyd">
-                  Lightweight Wayland-native notification daemon over D-Bus with JSON output and zeshifyctl CLI.
+                  Lightweight Wayland notification daemon over D-Bus with JSON output and zeshifyctl CLI.
                 </p>
               </a>
             </li>
           </ul>
         </div>
       </section>
-
-      <section class="band" id="diff">
-        <div class="container">
-          <div class="band-head">
-            <h2 class="band-title" data-i18n="diff_title">What changed.</h2>
-            <p class="band-sub" data-i18n="diff_sub">Current focus vs. older experiments.</p>
-          </div>
-
-          <div class="diff-well">
-            <div class="diff-head">
-              <span>--- a/profile-2025</span>
-              <span>+++ b/profile-now</span>
-            </div>
-            <ul class="diff-lines">
-              <li class="diff-line diff-hunk">
-                <span class="diff-ln">1</span>
-                <span class="diff-code" data-i18n="diff_hunk">@@ role, stack and daily setup @@</span>
-              </li>
-              <li class="diff-line diff-del">
-                <span class="diff-ln">2</span>
-                <span class="diff-code" data-i18n="diff_del_1">appsec routine</span>
-              </li>
-              <li class="diff-line diff-del">
-                <span class="diff-ln">3</span>
-                <span class="diff-code" data-i18n="diff_del_2">go side-projects as the main stack</span>
-              </li>
-              <li class="diff-line diff-add">
-                <span class="diff-ln">4</span>
-                <span class="diff-code" data-i18n="diff_add_1">AI Security Lead</span>
-              </li>
-              <li class="diff-line diff-add">
-                <span class="diff-ln">5</span>
-                <span class="diff-code" data-i18n="diff_add_2">Rust for systems, daemons and tooling</span>
-              </li>
-              <li class="diff-line diff-add">
-                <span class="diff-ln">6</span>
-                <span class="diff-code" data-i18n="diff_add_3">NixOS on Wayland (niri), terminal-first</span>
-              </li>
-              <li class="diff-line diff-add">
-                <span class="diff-ln">7</span>
-                <span class="diff-code" data-i18n="diff_add_4">hip-hop, making music, art and good vibes</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="band" id="session">
-        <div class="container">
-          <div class="band-head">
-            <h2 class="band-title" data-i18n="session_title">Shell session.</h2>
-            <p class="band-sub" data-i18n="session_sub">Run a command or read the map.</p>
-          </div>
-
-          <div class="session-grid">
-            <div class="well">
-              <div class="well-bar">
-                <span>zeshi@nixos:~</span>
-                <div class="session-cmds" role="group" aria-label="Session commands">
-                  <button type="button" class="session-btn" data-cmd="whoami" aria-pressed="true">whoami</button>
-                  <button type="button" class="session-btn" data-cmd="focus" aria-pressed="false">focus</button>
-                  <button type="button" class="session-btn" data-cmd="vibe" aria-pressed="false">vibe</button>
-                </div>
-              </div>
-              <pre class="session-out" id="sessionOut" aria-live="polite"></pre>
-            </div>
-
-            <div class="well">
-              <div class="well-bar">
-                <span>map.txt</span>
-                <span>ascii</span>
-              </div>
-              <pre class="ascii-diagram" aria-label="ASCII stack diagram">+--------------------+
-|     <span class="ascii-hi">blackzeshi</span>     |
-+--------------------+
-          |
-   +------+------+
-   |             |
-   v             v
-+--------+  +--------+
-| <span class="ascii-hi">ai sec</span> |  |  <span class="ascii-hi">rust</span>  |
-+--------+  +--------+
-   |             |
-   +------+------+
-          |
-          v
-+--------------------+
-|   nixos  /  niri   |
-+--------------------+</pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="band" id="contact">
-        <div class="container contact-row">
-          <div>
-            <h2 class="band-title" data-i18n="contact_title">Get in touch.</h2>
-            <p class="contact-text" data-i18n="contact_copy">
-              Fastest way to reach me is Telegram. Open to AI security discussions, open-source work, and interesting engineering conversations. No shady stuff.
-            </p>
-          </div>
-          <div class="hero-actions" style="margin-top: 0">
-            <a class="btn btn--primary" href="https://t.me/blackzeshi" target="_blank" rel="noopener noreferrer">@blackzeshi</a>
-            <a class="btn btn--secondary" href="https://github.com/zeshi09" target="_blank" rel="noopener noreferrer">github.com/zeshi09</a>
-          </div>
-        </div>
-      </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" id="contact">
       <div class="container footer-inner">
-        <p class="footer-quote" data-i18n="footer_note">
-          All this information security stuff is great, of course. Above all — take care of yourself and your close ones.
-        </p>
-        <span class="footer-cat" aria-hidden="true">/\__/\ (=^.^=)</span>
+        <div class="footer-left">
+          <div class="footer-links">
+            <a href="https://t.me/blackzeshi" target="_blank" rel="noopener noreferrer">t.me/blackzeshi</a>
+            <a href="https://github.com/zeshi09" target="_blank" rel="noopener noreferrer">github.com/zeshi09</a>
+          </div>
+          <p class="footer-quote" data-i18n="footer_note">
+            All this information security stuff is great, of course. Above all — take care of yourself and your close ones.
+          </p>
+        </div>
+
+        <pre class="footer-cat" aria-hidden="true"> /\__/\
+(=^.^=)
+(")(")_/</pre>
       </div>
     </footer>
 
@@ -1226,147 +808,62 @@
       const I18N = {
         en: {
           nav_projects: "projects",
-          nav_diff: "diff",
-          nav_session: "session",
           nav_contact: "contact",
-          hero_title: "AI Security Lead. Rust & NixOS.",
+          hero_title: "hi, i'm blackzeshi.",
           hero_lead:
-            "Focused on AI security, writing tools in Rust, and daily-driving NixOS on Wayland (niri).",
-          btn_copy: "copy",
-          btn_copied: "copied",
-          cta_tg: "open telegram",
-          cta_gh: "github.com/zeshi09",
-          meta_off: "hip-hop / music / art",
-          projects_title: "Selected projects.",
+            "AI Security Lead. Into Rust, NixOS, and building small tools for Linux and AI agents.",
+          hero_note:
+            "Off the keyboard: hip-hop, music, and art. No shady stuff.",
+          projects_title: "projects",
           filter_all: "all",
           filter_ai: "ai & agents",
-          filter_linux: "wayland & linux",
+          filter_linux: "linux",
           proj_zeshicast:
-            "Raycast-like launcher and Wayland service daemon for niri: notifications, MPRIS media, text+image clipboard history, and extensions (kube, docker, gh).",
+            "Raycast-like launcher and Wayland service daemon for niri: notifications, MPRIS, clipboard history, and extensions.",
           proj_monty:
-            "Crash-isolated Python 3.15 execution sandbox extension for Pi Coding Agent powered by Pydantic Monty.",
+            "Isolated Python 3.15 execution sandbox extension for Pi Coding Agent powered by Pydantic Monty.",
           proj_pilcm:
-            "Lossless Context Management v2 for Pi Coding Agent: hierarchical DAG compaction with zero native runtime dependencies.",
+            "Lossless Context Management v2 for Pi Coding Agent: DAG compaction with zero native dependencies.",
           proj_aisec:
-            'Hands-on lab for the talk "Hacking & Hardening an AI Agent in 60 Minutes": indirect prompt injection and deterministic code-level defenses.',
+            'Demo lab for the talk "Hacking & Hardening an AI Agent in 60 Minutes": indirect prompt injection and code-level defenses.',
           proj_gofi:
-            "Minimalist terminal TUI launcher inspired by Clipse, packaged with Nix flakes.",
+            "Minimalist TUI launcher inspired by Clipse, packaged with Nix flakes.",
           proj_zeshifyd:
-            "Lightweight Wayland-native notification daemon over D-Bus with JSON output and zeshifyctl CLI.",
-          diff_title: "What changed.",
-          diff_sub: "Current focus vs. older experiments.",
-          diff_hunk: "@@ role, stack and daily setup @@",
-          diff_del_1: "appsec routine",
-          diff_del_2: "go side-projects as the main stack",
-          diff_add_1: "AI Security Lead",
-          diff_add_2: "Rust for systems, daemons and tooling",
-          diff_add_3: "NixOS on Wayland (niri), terminal-first",
-          diff_add_4: "hip-hop, making music, art and good vibes",
-          session_title: "Shell session.",
-          session_sub: "Run a command or read the map.",
-          contact_title: "Get in touch.",
-          contact_copy:
-            "Fastest way to reach me is Telegram. Open to AI security discussions, open-source work, and interesting engineering conversations. No shady stuff.",
+            "Lightweight Wayland notification daemon over D-Bus with JSON output and zeshifyctl CLI.",
           footer_note:
             "All this information security stuff is great, of course. Above all — take care of yourself and your close ones.",
         },
         ru: {
           nav_projects: "проекты",
-          nav_diff: "diff",
-          nav_session: "сессия",
-          nav_contact: "контакт",
-          hero_title: "AI Security Lead. Rust и NixOS.",
+          nav_contact: "контакты",
+          hero_title: "привет, я blackzeshi.",
           hero_lead:
-            "Занимаюсь AI Security, пишу инструменты на Rust и живу на NixOS с Wayland (niri).",
-          btn_copy: "copy",
-          btn_copied: "ok",
-          cta_tg: "открыть telegram",
-          cta_gh: "github.com/zeshi09",
-          meta_off: "хип-хоп / музыка / искусство",
-          projects_title: "Избранные проекты.",
+            "AI Security Lead. Люблю Rust, NixOS и делать небольшие утилиты для Linux и ИИ-агентов.",
+          hero_note:
+            "Вне работы — хип-хоп, музыка и искусство. С мутными типами не контачу.",
+          projects_title: "проекты",
           filter_all: "все",
           filter_ai: "ai и агенты",
-          filter_linux: "wayland и linux",
+          filter_linux: "linux",
           proj_zeshicast:
-            "Raycast-подобный лаунчер и системный демон для niri на Rust + GTK4: уведомления, MPRIS, буфер обмена (текст + картинки) и расширения (kube, docker, gh).",
+            "Raycast-подобный лаунчер и системный демон для niri на Rust + GTK4: уведомления, MPRIS, буфер обмена и расширения.",
           proj_monty:
-            "Изолированная Python 3.15 песочница для Pi Coding Agent на базе Pydantic Monty (Rust VM).",
+            "Изолированная Python 3.15 песочница для Pi Coding Agent на базе Pydantic Monty.",
           proj_pilcm:
-            "Lossless Context Management v2 для Pi Coding Agent: иерархическая DAG-компактификация на node:sqlite + FTS5 без нативных зависимостей.",
+            "Lossless Context Management v2 для Pi Coding Agent: DAG-компактификация без нативных зависимостей.",
           proj_aisec:
-            "Демо-стенд к лекции «Взлом и починка ИИ-агента за 60 минут»: Indirect Prompt Injection и детерминированная защита на уровне кода.",
+            "Демо-стенд к лекции «Взлом и починка ИИ-агента за 60 минут»: Indirect Prompt Injection и защита на уровне кода.",
           proj_gofi:
             "Минималистичный TUI-лаунчер на Go в духе Clipse с установкой через Nix flake.",
           proj_zeshifyd:
-            "Лёгкий нативный Wayland-демон уведомлений на Go поверх D-Bus с выводом в JSON и CLI zeshifyctl.",
-          diff_title: "Что изменилось.",
-          diff_sub: "Текущий фокус вместо старого стека.",
-          diff_hunk: "@@ роль, стек и рабочая среда @@",
-          diff_del_1: "appsec-рутина",
-          diff_del_2: "go как основной язык",
-          diff_add_1: "AI Security Lead",
-          diff_add_2: "Rust для системных утилит, демонов и туллинга",
-          diff_add_3: "NixOS на Wayland (niri), terminal-first",
-          diff_add_4: "хип-хоп, музыка, искусство и good vibes",
-          session_title: "Shell-сессия.",
-          session_sub: "Выполни команду или посмотри схему.",
-          contact_title: "Связаться.",
-          contact_copy:
-            "Быстрее всего отвечаю в Telegram. Открыт к обсуждению AI Security, опенсорсу и интересным инженерным задачам. С мутными типами не контачу.",
+            "Лёгкий Wayland-демон уведомлений на Go поверх D-Bus с выводом в JSON и CLI zeshifyctl.",
           footer_note:
             "Все эти информационные безопасности — это конечно хорошо. Но главное — берегите себя и своих близких.",
         },
       };
 
-      const QUICK = {
-        tg: { prefix: "open ", arg: "https://t.me/blackzeshi", copy: "https://t.me/blackzeshi" },
-        gh: { prefix: "open ", arg: "https://github.com/zeshi09", copy: "https://github.com/zeshi09" },
-        clone: { prefix: "git clone ", arg: "https://github.com/zeshi09/zeshicast", copy: "git clone https://github.com/zeshi09/zeshicast" },
-      };
-
-      const SESSION = {
-        whoami: {
-          en: "$ whoami\nblackzeshi (zeshi09)\nrole:  AI Security Lead\nlang:  Rust\nos:    NixOS / Wayland (niri)",
-          ru: "$ whoami\nblackzeshi (zeshi09)\nроль:  AI Security Lead\nязык:  Rust\nos:    NixOS / Wayland (niri)",
-        },
-        focus: {
-          en: "$ cat ~/.focus\nsecurity: AI Security, agent sandboxing\nbuilding: Rust, Wayland, GTK4, D-Bus\ndaily:    NixOS, niri, terminal-first",
-          ru: "$ cat ~/.focus\nфокус:    AI Security, песочницы для агентов\nпишу на:  Rust, Wayland, GTK4, D-Bus\nсреда:    NixOS, niri, terminal-first",
-        },
-        vibe: {
-          en: '$ fortune --cat\n /\\__/\\\n(=^.^=)  good vibes for u\n(")(")_/  hip-hop / music / art',
-          ru: '$ fortune --cat\n /\\__/\\\n(=^.^=)  good vibes for u\n(")(")_/  хип-хоп / музыка / искусство',
-        },
-      };
-
       let currentLang = localStorage.getItem("zeshi_lang") || "en";
       if (!I18N[currentLang]) currentLang = "en";
-      let currentQuick = "tg";
-      let currentCmd = "whoami";
-
-      const quickCmdEl = document.getElementById("quickCmd");
-      const quickCopyBtn = document.getElementById("quickCopyBtn");
-      const sessionOut = document.getElementById("sessionOut");
-
-      function renderQuick() {
-        const q = QUICK[currentQuick];
-        quickCmdEl.textContent = q.prefix;
-        const span = document.createElement("span");
-        span.className = "cmd-arg";
-        span.textContent = q.arg;
-        quickCmdEl.appendChild(span);
-      }
-
-      function renderSession() {
-        const raw = SESSION[currentCmd][currentLang];
-        const [first, ...rest] = raw.split("\n");
-        sessionOut.textContent = "";
-        const p = document.createElement("span");
-        p.className = "session-prompt";
-        p.textContent = first + "\n";
-        const body = document.createTextNode(rest.join("\n"));
-        sessionOut.append(p, body);
-      }
 
       function applyLang(lang) {
         currentLang = lang;
@@ -1379,35 +876,10 @@
         document.querySelectorAll(".lang-btn").forEach((btn) => {
           btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
         });
-        renderSession();
       }
 
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.addEventListener("click", () => applyLang(btn.dataset.lang));
-      });
-
-      document.querySelectorAll(".cmd-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          currentQuick = tab.dataset.quick;
-          document.querySelectorAll(".cmd-tab").forEach((t) => {
-            t.setAttribute("aria-pressed", String(t === tab));
-          });
-          renderQuick();
-        });
-      });
-
-      let copyTimer = null;
-      quickCopyBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(QUICK[currentQuick].copy);
-          quickCopyBtn.textContent = I18N[currentLang].btn_copied;
-          clearTimeout(copyTimer);
-          copyTimer = setTimeout(() => {
-            quickCopyBtn.textContent = I18N[currentLang].btn_copy;
-          }, 1400);
-        } catch {
-          window.open(QUICK[currentQuick].copy, "_blank", "noopener,noreferrer");
-        }
       });
 
       document.querySelectorAll(".filter-btn").forEach((btn) => {
@@ -1423,17 +895,6 @@
         });
       });
 
-      document.querySelectorAll(".session-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          currentCmd = btn.dataset.cmd;
-          document.querySelectorAll(".session-btn").forEach((b) => {
-            b.setAttribute("aria-pressed", String(b === btn));
-          });
-          renderSession();
-        });
-      });
-
-      renderQuick();
       applyLang(currentLang);
     </script>
   </body>
